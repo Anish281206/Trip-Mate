@@ -60,7 +60,7 @@ export function HeroPrompt({ origin, currency }: { origin: string; currency: str
 
         <form
           onSubmit={handleSubmit}
-          className="glass-surface-strong mx-auto flex max-w-2xl flex-col gap-2 rounded-3xl p-2 sm:flex-row sm:items-center sm:rounded-full"
+          className="glass-surface-strong mx-auto flex max-w-2xl flex-col gap-2 rounded-3xl p-2 transition-shadow focus-within:border-[#007BA7]/45 sm:flex-row sm:items-center sm:rounded-full"
         >
           <label htmlFor="hero-trip-prompt" className="sr-only">
             Describe the trip you want to plan
@@ -71,7 +71,7 @@ export function HeroPrompt({ origin, currency }: { origin: string; currency: str
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="e.g. 5 days in Bali under ₹60,000 from Mumbai in April"
-            className="h-12 flex-1 rounded-full bg-transparent px-4 text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none sm:text-base"
+            className="bare-input h-12 flex-1 rounded-full border-0 bg-transparent px-4 text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none sm:text-base"
           />
           <GlassButton type="submit" size="lg" className="w-full sm:w-auto">
             Plan with AI

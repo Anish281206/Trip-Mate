@@ -184,10 +184,18 @@ body {
   color: var(--brand-accent);
 }
 
-/* Clear, consistent keyboard focus rings */
-:is(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+/* Clear, consistent keyboard focus rings (placed in @layer base so utility overrides work) */
+@layer base {
+  :is(a, button, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.bare-input:focus,
+.bare-input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 /* Skip link for keyboard navigation */
