@@ -95,7 +95,7 @@ export function AuthCard({ initialMode, nextPath, initialError }: AuthCardProps)
               aria-selected={active}
               onClick={() => switchMode(tab)}
               className={cn(
-                "relative z-10 h-10 cursor-pointer rounded-full text-sm font-semibold transition-colors",
+                "relative isolate z-10 h-10 cursor-pointer rounded-full text-sm font-semibold transition-colors",
                 active
                   ? "text-white"
                   : "text-ink-secondary hover:text-ink-primary"
@@ -109,11 +109,13 @@ export function AuthCard({ initialMode, nextPath, initialError }: AuthCardProps)
                       ? { duration: 0 }
                       : { type: "spring", stiffness: 420, damping: 32 }
                   }
-                  className="absolute inset-0 -z-10 rounded-full bg-[#007BA7] shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_6px_16px_-6px_rgba(0,123,167,0.68)]"
+                  className="absolute inset-0 z-0 rounded-full bg-[#007BA7] shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_6px_16px_-6px_rgba(0,123,167,0.68)]"
                   aria-hidden="true"
                 />
               ) : null}
-              {tab === "login" ? "Log in" : "Sign up"}
+              <span className="relative z-10">
+                {tab === "login" ? "Log in" : "Sign up"}
+              </span>
             </button>
           );
         })}

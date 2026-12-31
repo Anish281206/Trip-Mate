@@ -48,7 +48,7 @@ export function BottomNav() {
                 prefetch
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors sm:px-5",
+                  "relative isolate z-10 flex h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors sm:px-5",
                   active
                     ? "text-white"
                     : "text-ink-secondary hover:text-ink-primary"
@@ -62,12 +62,12 @@ export function BottomNav() {
                         ? { duration: 0 }
                         : { type: "spring", stiffness: 420, damping: 32 }
                     }
-                    className="absolute inset-0 -z-10 rounded-full bg-[#007BA7] shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_18px_-6px_rgba(0,123,167,0.68)]"
+                    className="absolute inset-0 z-0 rounded-full bg-[#007BA7] shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_18px_-6px_rgba(0,123,167,0.68)]"
                     aria-hidden="true"
                   />
                 ) : null}
-                <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-                <span className="whitespace-nowrap">{label}</span>
+                <Icon className="relative z-10 h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                <span className="relative z-10 whitespace-nowrap">{label}</span>
               </Link>
             </li>
           );

@@ -72,7 +72,7 @@ export function SearchBar({
               aria-selected={active}
               onClick={() => onTabChange(id)}
               className={cn(
-                "relative z-10 flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl px-3 text-xs font-semibold transition-colors sm:text-sm",
+                "relative isolate z-10 flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl px-3 text-xs font-semibold transition-colors sm:text-sm",
                 active
                   ? "text-white"
                   : "text-ink-secondary hover:text-ink-primary"
@@ -86,12 +86,12 @@ export function SearchBar({
                       ? { duration: 0 }
                       : { type: "spring", stiffness: 420, damping: 32 }
                   }
-                  className="absolute inset-0 -z-10 rounded-xl bg-[#007BA7] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_-6px_rgba(0,123,167,0.65)]"
+                  className="absolute inset-0 z-0 rounded-xl bg-[#007BA7] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_-6px_rgba(0,123,167,0.65)]"
                   aria-hidden="true"
                 />
               ) : null}
-              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{label}</span>
+              <Icon className="relative z-10 h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="relative z-10">{label}</span>
             </button>
           );
         })}
