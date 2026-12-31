@@ -5,28 +5,17 @@ export function TripmateMark({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-[#007BA7] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_6px_14px_-6px_rgba(0,123,167,0.55)]",
+        "relative inline-flex h-9 w-9 shrink-0 overflow-hidden rounded-2xl bg-[#007BA7] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_14px_-6px_rgba(0,123,167,0.55)]",
         className
       )}
       aria-hidden="true"
     >
-      <svg
-        viewBox="0 0 24 24"
-        className="h-[18px] w-[18px]"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <circle cx="12" cy="12" r="9" opacity="0.35" />
-        <path
-          d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"
-          fill="currentColor"
-          fillOpacity="0.25"
-        />
-        <circle cx="12" cy="12" r="1.25" fill="currentColor" />
-      </svg>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/brand/logo.png"
+        alt=""
+        className="h-full w-full object-cover"
+      />
     </span>
   );
 }
