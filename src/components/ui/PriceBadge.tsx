@@ -1,5 +1,4 @@
 import React from "react";
-import { Clock } from "lucide-react";
 import { formatCheckedAt, formatCurrency, cn } from "@/lib/utils";
 
 interface PriceBadgeProps {
@@ -22,36 +21,35 @@ export function PriceBadge({
   className,
 }: PriceBadgeProps) {
   return (
-    <div className={cn("space-y-1.5", className)}>
-      <div className="flex flex-wrap items-baseline gap-1.5">
+    <div className={cn("space-y-1", className)}>
+      <div className="flex flex-wrap items-baseline gap-1.5 tabular-nums">
         {typeof amount === "number" ? (
-          <span className="text-xl font-extrabold tracking-tight text-ink-primary">
+          <span className="text-lg font-bold tracking-tight text-ink-primary sm:text-xl">
             {formatCurrency(amount, currency)}
           </span>
         ) : (
           <span className="text-sm font-semibold text-ink-secondary">
-            Check live price
+            View live rate
           </span>
         )}
         {suffix ? (
-          <span className="text-xs font-medium text-ink-muted">{suffix}</span>
+          <span className="text-xs text-ink-muted">{suffix}</span>
         ) : null}
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-ink-muted">
-        <span className="inline-flex items-center rounded-full bg-[#007BA7]/10 px-2 py-0.5 font-semibold text-brand-accent dark:bg-white/10">
-          {source}
-        </span>
-        <span className="inline-flex items-center gap-1">
-          <Clock className="h-3 w-3 shrink-0" aria-hidden="true" />
-          Checked {formatCheckedAt(checkedAt)}
-        </span>
+      <p className="truncate text-[11px] text-ink-muted tabular-nums">
+        <span className="font-medium text-ink-secondary">{source}</span>
+        <span className="mx-1.5 opacity-50">·</span>
+        <span>Checked {formatCheckedAt(checkedAt)}</span>
         {isStale ? (
-          <span className="inline-flex items-center rounded-full bg-amber-500/15 px-2 py-0.5 font-semibold text-amber-800 dark:text-amber-300">
-            Cached
-          </span>
+          <>
+            <span className="mx-1.5 opacity-50">·</span>
+            <span className="font-semibold text-amber-700 dark:text-amber-300">
+              Cached
+            </span>
+          </>
         ) : null}
-      </div>
+      </p>
     </div>
   );
 }

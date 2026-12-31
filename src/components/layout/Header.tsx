@@ -109,7 +109,7 @@ export function Header({ initialUser = null }: { initialUser?: HeaderUser | null
 
   return (
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
-      <div className="glass-surface mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 rounded-full px-4 sm:px-6">
+      <div className="glass-surface-strong mx-auto flex h-15 max-w-6xl items-center justify-between gap-3 rounded-full px-4 sm:px-6">
         <Link
           href="/"
           prefetch

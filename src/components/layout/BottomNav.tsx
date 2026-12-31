@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
-import { Compass, Home, Sparkles } from "lucide-react";
+import { Compass, Home, Route } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
@@ -17,7 +17,7 @@ const NAV_ITEMS = [
   {
     href: "/planner",
     label: "AI Planner",
-    icon: Sparkles,
+    icon: Route,
     match: (pathname: string) => pathname.startsWith("/planner"),
   },
   {

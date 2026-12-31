@@ -9,11 +9,17 @@ export default async function HomePage() {
   const env = getServerEnv();
   const featuredResult = await readHomepageCache();
 
+  const leadDest = featuredResult.ok
+    ? featuredResult.data.destinations.find((d) => Boolean(d.imageUrl))
+    : undefined;
+
   return (
-    <div className="space-y-8 sm:space-y-12">
+    <div className="space-y-10 sm:space-y-14">
       <HeroPrompt
         origin={env.DEFAULT_ORIGIN_IATA}
         currency={env.DEFAULT_CURRENCY}
+        backdropImageUrl={leadDest?.imageUrl}
+        backdropDestination={leadDest?.name}
       />
       <FeaturedSection
         result={featuredResult}

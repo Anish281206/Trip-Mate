@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Lock, Sparkles } from "lucide-react";
+import { Lock } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { TripmateMark } from "@/components/layout/TripmateLogo";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { PlannerShell } from "@/components/planner/PlannerShell";
 import type { ChatSummary } from "@/types/chat";
@@ -32,9 +33,7 @@ export default async function PlannerPage({
     return (
       <div className="mx-auto max-w-lg py-8">
         <GlassCard variant="strong" className="space-y-5 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#007BA7] text-white shadow-[0_10px_24px_-8px_rgba(0,123,167,0.65)]">
-            <Sparkles className="h-7 w-7" aria-hidden="true" />
-          </div>
+          <TripmateMark className="mx-auto h-13 w-13 rounded-2xl" />
           <div className="space-y-2">
             <h1 className="text-2xl font-extrabold tracking-tight text-ink-primary">
               Sign in to use the AI Planner

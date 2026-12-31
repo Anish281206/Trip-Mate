@@ -24,9 +24,9 @@ const PRICE_OPTIONS = [
 
 const RATING_OPTIONS = [
   { label: "Any rating", value: "" },
-  { label: "3.5+ ★", value: "3.5" },
-  { label: "4.0+ ★", value: "4" },
-  { label: "4.5+ ★", value: "4.5" },
+  { label: "3.5+ rating", value: "3.5" },
+  { label: "4.0+ rating", value: "4" },
+  { label: "4.5+ rating", value: "4.5" },
 ];
 
 export function FilterPanel({

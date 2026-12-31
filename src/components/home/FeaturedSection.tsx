@@ -1,15 +1,9 @@
 import React from "react";
 import Link from "next/link";
-import {
-  Building2,
-  CalendarDays,
-  Compass,
-  ExternalLink,
-  Plane,
-  Star,
-} from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { PriceBadge } from "@/components/ui/PriceBadge";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { StatusBanner } from "@/components/ui/StatusBanner";
 import { formatCheckedAt, formatCurrency } from "@/lib/utils";
 import type { CachedResult, HomepageFeaturedPayload } from "@/types/travel";
@@ -20,16 +14,6 @@ interface FeaturedSectionProps {
   currency: string;
 }
 
-function ImagePlaceholder({ label }: { label: string }) {
-  return (
-    <div className="flex h-44 w-full items-center justify-center rounded-2xl bg-gradient-to-br from-[#007BA7]/25 via-sky-300/20 to-[#007BA7]/10 text-brand-accent dark:from-[#007BA7]/35 dark:via-[#0c4a6e]/30 dark:to-[#04101a]">
-      <span className="text-xs font-semibold uppercase tracking-wider opacity-80">
-        {label}
-      </span>
-    </div>
-  );
-}
-
 export function FeaturedSection({
   result,
   origin,
@@ -38,35 +22,31 @@ export function FeaturedSection({
   if (!result.ok) {
     return (
       <section className="space-y-4" aria-labelledby="live-cache-status">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex items-baseline justify-between gap-4">
           <h2
             id="live-cache-status"
-            className="text-xl font-bold tracking-tight text-ink-primary"
+            className="text-xl font-bold tracking-[-0.02em] text-ink-primary"
           >
-            Recommended from {origin}
+            From {origin}
           </h2>
           <Link
             href="/explore"
-            className="text-sm font-semibold text-brand-accent hover:underline"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-brand-accent hover:underline"
           >
-            Search live →
+            Search live
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
         <StatusBanner tone="warning" title="Daily homepage cache not populated yet">
           <p>{result.error}</p>
           <p className="mt-2 text-xs opacity-90">
-            To keep API quota low and avoid mock data, the homepage reads only
-            from the daily Supabase cache. Once you add{" "}
+            Run{" "}
             <code className="rounded bg-black/10 px-1.5 py-0.5 dark:bg-white/10">
-              SUPABASE_SERVICE_ROLE_KEY
+              npm run refresh:home -- --force
             </code>{" "}
-            to <code>.env.local</code>, trigger{" "}
-            <code className="rounded bg-black/10 px-1.5 py-0.5 dark:bg-white/10">
-              POST /api/cron/refresh-home
-            </code>{" "}
-            with your <code>CRON_SECRET</code> header to load live {origin} /{" "}
-            {currency} destinations, hotels, and estimated packages.
+            once to fill live {origin} / {currency} destinations, hotels, and
+            estimated packages.
           </p>
         </StatusBanner>
       </section>
@@ -74,137 +54,200 @@ export function FeaturedSection({
   }
 
   const { data, meta } = result;
+  const [leadDestination, ...otherDestinations] = data.destinations;
 
   return (
-    <div className="space-y-10 sm:space-y-12">
-      {/* Cache freshness / stale notice */}
+    <div className="space-y-12 sm:space-y-14">
       {meta.isStale ? (
         <StatusBanner tone="warning" title="Showing last cached daily recommendations">
           {meta.staleReason ??
             `Prices last checked at ${formatCheckedAt(meta.fetchedAt)}.`}
         </StatusBanner>
-      ) : (
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
-          <span>
-            Live recommendations from <strong className="text-ink-primary">{data.origin}</strong> in{" "}
-            <strong className="text-ink-primary">{data.currency}</strong> ·
-            Refreshed once daily
-          </span>
-          <span>Last checked: {formatCheckedAt(meta.fetchedAt)}</span>
-        </div>
-      )}
-
-      {data.warnings.length > 0 ? (
-        <StatusBanner tone="info" title="Partial live results">
-          <ul className="list-inside list-disc space-y-0.5 text-xs">
-            {data.warnings.map((w) => (
-              <li key={w}>{w}</li>
-            ))}
-          </ul>
-        </StatusBanner>
       ) : null}
 
-      {/* 1. Recommended Destinations */}
-      <section aria-labelledby="destinations-heading" className="space-y-4">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#007BA7]/15 text-brand-accent">
-              <Compass className="h-5 w-5" aria-hidden="true" />
-            </span>
+      {/* 1. Asymmetric Editorial Destinations Grid */}
+      <section aria-labelledby="destinations-heading" className="space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
             <h2
               id="destinations-heading"
-              className="text-xl font-bold tracking-tight text-ink-primary sm:text-2xl"
+              className="text-xl font-bold tracking-[-0.02em] text-ink-primary sm:text-2xl"
             >
-              Recommended Destinations
+              Destinations from {data.origin}
             </h2>
+            <p className="mt-0.5 text-xs text-ink-muted tabular-nums">
+              Refreshed daily · Last checked {formatCheckedAt(meta.fetchedAt)}
+            </p>
           </div>
           <Link
             href="/explore?tab=destinations"
-            className="text-sm font-semibold text-brand-accent hover:underline"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-brand-accent hover:underline"
           >
-            View all →
+            Explore all
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
-        {data.destinations.length === 0 ? (
+        {!leadDestination ? (
           <StatusBanner tone="info">
             No destination results were returned in the last refresh.
           </StatusBanner>
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {data.destinations.map((dest) => (
-              <GlassCard
-                key={dest.id}
-                interactive
-                className="flex flex-col gap-4 overflow-hidden p-3.5"
-              >
-                <div className="relative overflow-hidden rounded-2xl">
-                  {dest.imageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={dest.imageUrl}
-                      alt={dest.name}
-                      className="h-44 w-full object-cover"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <ImagePlaceholder label={dest.airportCode ?? dest.name} />
-                  )}
-                  {dest.tripType ? (
-                    <span className="glass-surface-strong absolute left-3 top-3 rounded-full px-2.5 py-1 text-[11px] font-semibold text-ink-primary">
-                      {dest.tripType}
-                    </span>
-                  ) : null}
-                </div>
+            {/* Lead 2-column editorial feature card */}
+            <GlassCard
+              interactive
+              className="group relative flex flex-col justify-between overflow-hidden p-0 sm:col-span-2 lg:row-span-1"
+            >
+              <div className="relative h-64 w-full overflow-hidden sm:h-72">
+                <SafeImage
+                  src={leadDestination.imageUrl}
+                  alt={leadDestination.name}
+                  fallbackLabel={leadDestination.airportCode ?? leadDestination.name}
+                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
 
-                <div className="flex flex-1 flex-col gap-3 px-1 pb-1">
+                <div className="absolute inset-x-5 bottom-4 flex flex-wrap items-end justify-between gap-4 text-white">
                   <div>
-                    <h3 className="text-lg font-bold text-ink-primary">
-                      {dest.name}
-                      {dest.country ? (
-                        <span className="ml-1.5 text-sm font-medium text-ink-muted">
-                          {dest.country}
+                    <p className="text-[11px] font-medium tracking-wide text-white/80 uppercase">
+                      Featured route · {data.origin}
+                      {leadDestination.airportCode
+                        ? ` → ${leadDestination.airportCode}`
+                        : ""}
+                    </p>
+                    <h3 className="text-2xl font-extrabold tracking-[-0.02em]">
+                      {leadDestination.name}
+                      {leadDestination.country ? (
+                        <span className="ml-2 text-base font-normal text-white/80">
+                          {leadDestination.country}
                         </span>
                       ) : null}
                     </h3>
-                    {dest.startDate ? (
-                      <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-ink-secondary">
-                        <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
-                        {dest.startDate}
-                        {dest.endDate ? ` → ${dest.endDate}` : ""}
-                        {dest.durationDays ? ` (${dest.durationDays}d)` : ""}
-                      </p>
-                    ) : null}
                   </div>
 
-                  <div className="mt-auto space-y-3 border-t border-[#007BA7]/12 pt-3 dark:border-white/10">
+                  {typeof leadDestination.flightPrice === "number" ? (
+                    <div className="text-right tabular-nums">
+                      <p className="text-xs text-white/75">Flights from</p>
+                      <p className="text-2xl font-extrabold">
+                        {formatCurrency(
+                          leadDestination.flightPrice,
+                          leadDestination.currency
+                        )}
+                      </p>
+                    </div>
+                  ) : null}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 text-xs">
+                <span className="text-ink-muted tabular-nums">
+                  {leadDestination.bookingSource} · Checked{" "}
+                  {formatCheckedAt(leadDestination.priceCheckedAt)}
+                  {leadDestination.startDate
+                    ? ` · ${leadDestination.startDate}${
+                        leadDestination.endDate
+                          ? ` – ${leadDestination.endDate}`
+                          : ""
+                      }`
+                    : ""}
+                </span>
+
+                <div className="flex items-center gap-3">
+                  <a
+                    href={leadDestination.bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-ink-secondary hover:text-ink-primary"
+                  >
+                    Fares
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  <Link
+                    href={`/planner?prompt=${encodeURIComponent(
+                      `Plan a trip from ${data.origin} to ${leadDestination.name}${
+                        leadDestination.startDate
+                          ? ` starting ${leadDestination.startDate}`
+                          : ""
+                      }`
+                    )}`}
+                    className="inline-flex h-8 items-center justify-center rounded-full bg-[#007BA7] px-4 font-semibold text-white transition-colors hover:bg-[#006388]"
+                  >
+                    Plan itinerary
+                  </Link>
+                </div>
+              </div>
+            </GlassCard>
+
+            {/* Supporting destination cards */}
+            {otherDestinations.map((dest) => (
+              <GlassCard
+                key={dest.id}
+                interactive
+                className="group flex flex-col gap-3.5 overflow-hidden p-3.5"
+              >
+                <div className="relative h-44 overflow-hidden rounded-2xl">
+                  <SafeImage
+                    src={dest.imageUrl}
+                    alt={dest.name}
+                    fallbackLabel={dest.airportCode ?? dest.name}
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+
+                <div className="flex flex-1 flex-col gap-3 px-1">
+                  <div>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <h3 className="truncate text-base font-bold tracking-[-0.01em] text-ink-primary">
+                        {dest.name}
+                      </h3>
+                      {dest.airportCode ? (
+                        <span className="shrink-0 text-xs font-medium text-ink-muted">
+                          {dest.airportCode}
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="mt-0.5 text-xs text-ink-secondary tabular-nums">
+                      {[
+                        dest.country,
+                        dest.durationDays ? `${dest.durationDays} days` : null,
+                        dest.startDate,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                  </div>
+
+                  <div className="mt-auto flex items-end justify-between gap-3 border-t border-[#007BA7]/10 pt-3 dark:border-white/8">
                     <PriceBadge
                       amount={dest.flightPrice}
                       currency={dest.currency}
-                      suffix={dest.flightPrice ? `from ${data.origin}` : undefined}
                       source={dest.bookingSource}
                       checkedAt={dest.priceCheckedAt}
                       isStale={meta.isStale}
+                      className="min-w-0 flex-1"
                     />
-                    <div className="flex items-center gap-2">
+                    <div className="flex shrink-0 items-center gap-2 text-xs font-semibold">
                       <Link
                         href={`/planner?prompt=${encodeURIComponent(
                           `Plan a trip from ${data.origin} to ${dest.name}${
                             dest.startDate ? ` starting ${dest.startDate}` : ""
                           }`
                         )}`}
-                        className="inline-flex h-9 flex-1 items-center justify-center rounded-full bg-[#007BA7] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#006388]"
+                        className="text-brand-accent hover:underline"
                       >
-                        Plan trip
+                        Plan
                       </Link>
+                      <span className="text-ink-muted">·</span>
                       <a
                         href={dest.bookingUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="glass-surface-subtle inline-flex h-9 items-center justify-center gap-1 rounded-full px-3 text-xs font-semibold text-ink-primary hover:bg-white/80 dark:hover:bg-white/12"
+                        aria-label={`Open ${dest.name} fares`}
+                        className="inline-flex items-center gap-0.5 text-ink-secondary hover:text-ink-primary"
                       >
-                        Explore
-                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                        Fares
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     </div>
                   </div>
@@ -217,30 +260,26 @@ export function FeaturedSection({
 
       {/* 2. Estimated Travel Packages */}
       {data.packages.length > 0 ? (
-        <section aria-labelledby="packages-heading" className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#007BA7]/15 text-brand-accent">
-                <Plane className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <div>
-                <h2
-                  id="packages-heading"
-                  className="text-xl font-bold tracking-tight text-ink-primary sm:text-2xl"
-                >
-                  Estimated Travel Packages
-                </h2>
-                <p className="text-xs text-ink-muted">
-                  Combined live flight + hotel quotes — not bookable as a single
-                  package
-                </p>
-              </div>
+        <section aria-labelledby="packages-heading" className="space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2
+                id="packages-heading"
+                className="text-xl font-bold tracking-[-0.02em] text-ink-primary sm:text-2xl"
+              >
+                Flight + Hotel Estimates
+              </h2>
+              <p className="mt-0.5 text-xs text-ink-muted">
+                Combined live quotes · Estimated totals, booked separately on
+                each provider
+              </p>
             </div>
             <Link
               href="/explore?tab=packages"
-              className="text-sm font-semibold text-brand-accent hover:underline"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-brand-accent hover:underline"
             >
-              Compare →
+              Compare packages
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
@@ -249,56 +288,54 @@ export function FeaturedSection({
               <GlassCard
                 key={pkg.id}
                 interactive
-                className="flex flex-col gap-4 p-4 sm:p-5"
+                className="group flex flex-col justify-between gap-4 p-4 sm:p-5"
               >
                 <div className="flex flex-col gap-4 sm:flex-row">
-                  <div className="shrink-0 overflow-hidden rounded-2xl sm:w-40">
-                    {pkg.imageUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={pkg.imageUrl}
-                        alt={pkg.destination}
-                        className="h-36 w-full object-cover sm:h-full"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div className="flex h-36 w-full items-center justify-center bg-[#007BA7]/15 text-xs font-bold text-brand-accent sm:h-full">
-                        {pkg.destination}
-                      </div>
-                    )}
+                  <div className="h-36 shrink-0 overflow-hidden rounded-2xl sm:h-auto sm:w-38">
+                    <SafeImage
+                      src={pkg.imageUrl}
+                      alt={pkg.destination}
+                      fallbackLabel={pkg.destination}
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
                   </div>
 
-                  <div className="flex flex-1 flex-col gap-2.5">
-                    <span className="inline-flex w-fit items-center rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 dark:text-amber-300">
+                  <div className="flex min-w-0 flex-1 flex-col gap-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="truncate text-base font-bold tracking-[-0.01em] text-ink-primary sm:text-lg">
+                        {pkg.title}
+                      </h3>
+                    </div>
+
+                    <p className="text-[11px] font-medium text-amber-800 dark:text-amber-300">
                       {pkg.estimateLabel}
-                    </span>
+                    </p>
 
-                    <h3 className="text-lg font-bold text-ink-primary">
-                      {pkg.title}
-                    </h3>
-
-                    <div className="space-y-1 text-xs text-ink-secondary">
-                      <p>
-                        <strong className="text-ink-primary">Flight:</strong>{" "}
-                        {pkg.flight.airline} ({pkg.origin} →{" "}
-                        {pkg.flight.destination}) ·{" "}
+                    <div className="space-y-1 text-xs text-ink-secondary tabular-nums">
+                      <p className="truncate">
+                        <span className="font-medium text-ink-primary">
+                          {pkg.flight.airline}
+                        </span>{" "}
+                        ({pkg.origin} → {pkg.flight.destination}) ·{" "}
                         {formatCurrency(pkg.flight.price, pkg.currency)}
                       </p>
-                      <p>
-                        <strong className="text-ink-primary">Hotel:</strong>{" "}
-                        {pkg.hotel.name} ({pkg.nights} nights)
+                      <p className="truncate">
+                        <span className="font-medium text-ink-primary">
+                          {pkg.hotel.name}
+                        </span>{" "}
+                        ({pkg.nights}n)
                         {pkg.hotel.totalPrice
                           ? ` · ${formatCurrency(pkg.hotel.totalPrice, pkg.currency)}`
                           : ""}
                       </p>
                     </div>
 
-                    <div className="mt-auto pt-2">
+                    <div className="mt-auto pt-1.5">
                       <PriceBadge
                         amount={pkg.estimatedTotal}
                         currency={pkg.currency}
-                        suffix="estimated total"
-                        source="Flight + Hotel"
+                        suffix="est. total"
+                        source="Live flight + hotel"
                         checkedAt={pkg.priceCheckedAt}
                         isStale={meta.isStale}
                       />
@@ -306,25 +343,35 @@ export function FeaturedSection({
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-2 border-t border-[#007BA7]/12 pt-3 dark:border-white/10">
-                  <a
-                    href={pkg.flight.bookingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="glass-surface-subtle inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-xs font-semibold text-ink-primary hover:bg-white/80 dark:hover:bg-white/12"
+                <div className="flex items-center justify-between gap-3 border-t border-[#007BA7]/10 pt-3 text-xs font-semibold dark:border-white/8">
+                  <Link
+                    href={`/planner?prompt=${encodeURIComponent(
+                      `Build a ${pkg.nights}-day itinerary from ${pkg.origin} to ${pkg.destination} (${pkg.startDate} to ${pkg.endDate})`
+                    )}`}
+                    className="text-brand-accent hover:underline"
                   >
-                    Book flight
-                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                  </a>
-                  <a
-                    href={pkg.hotel.bookingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="glass-surface-subtle inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-xs font-semibold text-ink-primary hover:bg-white/80 dark:hover:bg-white/12"
-                  >
-                    Book hotel
-                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                  </a>
+                    Build itinerary →
+                  </Link>
+                  <div className="flex items-center gap-3">
+                    <a
+                      href={pkg.flight.bookingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary"
+                    >
+                      Flight
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                    <a
+                      href={pkg.hotel.bookingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary"
+                    >
+                      Hotel
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
               </GlassCard>
             ))}
@@ -332,26 +379,27 @@ export function FeaturedSection({
         </section>
       ) : null}
 
-      {/* 3. Recommended Hotels */}
+      {/* 3. Recommended Stays */}
       {data.hotels.length > 0 ? (
-        <section aria-labelledby="hotels-heading" className="space-y-4">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#007BA7]/15 text-brand-accent">
-                <Building2 className="h-5 w-5" aria-hidden="true" />
-              </span>
+        <section aria-labelledby="hotels-heading" className="space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
               <h2
                 id="hotels-heading"
-                className="text-xl font-bold tracking-tight text-ink-primary sm:text-2xl"
+                className="text-xl font-bold tracking-[-0.02em] text-ink-primary sm:text-2xl"
               >
-                Recommended Hotels
+                Stays Worth Comparing
               </h2>
+              <p className="mt-0.5 text-xs text-ink-muted">
+                Live nightly rates from verified providers
+              </p>
             </div>
             <Link
               href="/explore?tab=hotels"
-              className="text-sm font-semibold text-brand-accent hover:underline"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-brand-accent hover:underline"
             >
-              Browse hotels →
+              Browse hotels
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
@@ -360,24 +408,19 @@ export function FeaturedSection({
               <GlassCard
                 key={hotel.id}
                 interactive
-                className="flex flex-col gap-4 overflow-hidden p-3.5"
+                className="group flex flex-col gap-3.5 overflow-hidden p-3.5"
               >
-                <div className="relative overflow-hidden rounded-2xl">
-                  {hotel.imageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={hotel.imageUrl}
-                      alt={hotel.name}
-                      className="h-44 w-full object-cover"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <ImagePlaceholder label={hotel.destination} />
-                  )}
+                <div className="relative h-44 overflow-hidden rounded-2xl">
+                  <SafeImage
+                    src={hotel.imageUrl}
+                    alt={hotel.name}
+                    fallbackLabel={hotel.destination}
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
                   {typeof hotel.rating === "number" ? (
-                    <span className="glass-surface-strong absolute right-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold text-ink-primary">
+                    <span className="glass-surface-strong absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold text-ink-primary tabular-nums">
                       <Star
-                        className="h-3.5 w-3.5 fill-amber-400 text-amber-400"
+                        className="h-3 w-3 fill-amber-400 text-amber-400"
                         aria-hidden="true"
                       />
                       {hotel.rating.toFixed(1)}
@@ -385,34 +428,31 @@ export function FeaturedSection({
                   ) : null}
                 </div>
 
-                <div className="flex flex-1 flex-col gap-2 px-1 pb-1">
+                <div className="flex flex-1 flex-col gap-2 px-1">
                   <div>
-                    <h3 className="line-clamp-1 text-base font-bold text-ink-primary">
+                    <h3 className="line-clamp-1 text-base font-bold tracking-[-0.01em] text-ink-primary">
                       {hotel.name}
                     </h3>
-                    <p className="text-xs text-ink-muted">
-                      {hotel.location ? `${hotel.location} · ` : ""}
-                      {hotel.destination}
-                      {typeof hotel.reviews === "number"
-                        ? ` · ${hotel.reviews.toLocaleString("en-IN")} reviews`
-                        : ""}
+                    <p className="mt-0.5 truncate text-xs text-ink-secondary tabular-nums">
+                      {[
+                        hotel.location,
+                        hotel.destination,
+                        typeof hotel.reviews === "number"
+                          ? `${hotel.reviews.toLocaleString("en-IN")} reviews`
+                          : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
                     </p>
                   </div>
 
                   {hotel.amenities.length > 0 ? (
-                    <div className="flex flex-wrap gap-1.5">
-                      {hotel.amenities.slice(0, 3).map((amenity) => (
-                        <span
-                          key={amenity}
-                          className="rounded-full bg-[#007BA7]/8 px-2 py-0.5 text-[11px] font-medium text-ink-secondary dark:bg-white/8"
-                        >
-                          {amenity}
-                        </span>
-                      ))}
-                    </div>
+                    <p className="truncate text-xs text-ink-muted">
+                      {hotel.amenities.slice(0, 3).join(" · ")}
+                    </p>
                   ) : null}
 
-                  <div className="mt-auto space-y-3 border-t border-[#007BA7]/12 pt-3 dark:border-white/10">
+                  <div className="mt-auto flex items-end justify-between gap-3 border-t border-[#007BA7]/10 pt-3 dark:border-white/8">
                     <PriceBadge
                       amount={hotel.pricePerNight ?? hotel.totalPrice}
                       currency={hotel.currency}
@@ -420,15 +460,16 @@ export function FeaturedSection({
                       source={hotel.bookingSource}
                       checkedAt={hotel.priceCheckedAt}
                       isStale={meta.isStale}
+                      className="min-w-0 flex-1"
                     />
                     <a
                       href={hotel.bookingUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full bg-[#007BA7] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#006388]"
+                      className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-brand-accent hover:underline"
                     >
-                      View &amp; book on {hotel.bookingSource}
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      View deal
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   </div>
                 </div>

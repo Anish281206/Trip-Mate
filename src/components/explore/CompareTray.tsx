@@ -54,9 +54,9 @@ export function CompareTray({ items, onRemove, onClear }: CompareTrayProps) {
 
   return (
     <>
-      {/* Floating tray perched above the bottom navbar */}
-      <div className="fixed inset-x-0 bottom-22 z-30 flex justify-center px-4 pointer-events-none">
-        <div className="glass-surface-strong pointer-events-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-3 rounded-full border-[#007BA7]/35 px-4 py-2.5 shadow-xl">
+      {/* Floating tray coordinated cleanly above the bottom navbar */}
+      <div className="fixed inset-x-0 bottom-20 z-30 flex justify-center px-4 pointer-events-none">
+        <div className="glass-surface-strong pointer-events-auto flex w-full max-w-xl items-center justify-between gap-3 rounded-full border-[#007BA7]/30 px-3.5 py-2 shadow-xl">
           <div className="flex min-w-0 items-center gap-2.5">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#007BA7] text-white">
               <Scale className="h-4 w-4" aria-hidden="true" />

@@ -26,18 +26,20 @@
   --ink-secondary: #2d4d61;
   --ink-muted: #4b6b7e;
 
-  /* Liquid glass surface tokens */
-  --glass-bg: rgba(255, 255, 255, 0.66);
-  --glass-bg-strong: rgba(255, 255, 255, 0.8);
-  --glass-bg-subtle: rgba(255, 255, 255, 0.45);
-  --glass-border: rgba(255, 255, 255, 0.78);
-  --glass-border-outer: rgba(0, 123, 167, 0.14);
-  --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
-    inset 0 -1px 0 0 rgba(0, 123, 167, 0.06);
-  --glass-shadow: 0 14px 40px -12px rgba(0, 74, 108, 0.18),
+  /* Liquid glass surface tokens: calm cards vs elevated floating chrome */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.84);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(10, 32, 46, 0.08);
+  --glass-border-chrome: rgba(255, 255, 255, 0.82);
+  --glass-border-outer: rgba(0, 123, 167, 0.12);
+  --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+  --glass-shadow-card: 0 4px 20px -6px rgba(10, 32, 46, 0.08),
+    0 1px 3px 0 rgba(10, 32, 46, 0.04);
+  --glass-shadow: 0 16px 38px -12px rgba(0, 66, 98, 0.18),
     0 2px 8px -2px rgba(0, 50, 76, 0.08);
-  --glass-shadow-hover: 0 20px 48px -12px rgba(0, 92, 130, 0.24),
-    0 4px 12px -2px rgba(0, 50, 76, 0.1);
+  --glass-shadow-hover: 0 12px 28px -8px rgba(0, 78, 112, 0.14),
+    0 2px 6px -1px rgba(10, 32, 46, 0.05);
 
   --focus-ring: #007ba7;
 }
@@ -60,17 +62,18 @@
   --ink-muted: #84a8bc;
 
   /* Dark liquid glass surface tokens */
-  --glass-bg: rgba(9, 27, 42, 0.62);
-  --glass-bg-strong: rgba(11, 34, 52, 0.8);
-  --glass-bg-subtle: rgba(12, 36, 56, 0.42);
-  --glass-border: rgba(176, 224, 245, 0.16);
+  --glass-bg: rgba(9, 27, 42, 0.64);
+  --glass-bg-strong: rgba(10, 31, 48, 0.84);
+  --glass-bg-subtle: rgba(12, 36, 56, 0.44);
+  --glass-border: rgba(186, 230, 253, 0.11);
+  --glass-border-chrome: rgba(186, 230, 253, 0.18);
   --glass-border-outer: rgba(56, 189, 248, 0.14);
-  --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
-    inset 0 -1px 0 0 rgba(0, 123, 167, 0.14);
-  --glass-shadow: 0 18px 46px -14px rgba(0, 0, 0, 0.62),
-    0 2px 10px -2px rgba(0, 0, 0, 0.38);
-  --glass-shadow-hover: 0 24px 56px -14px rgba(0, 0, 0, 0.72),
-    0 4px 16px -2px rgba(0, 123, 167, 0.28);
+  --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+  --glass-shadow-card: 0 8px 26px -10px rgba(0, 0, 0, 0.5);
+  --glass-shadow: 0 18px 46px -14px rgba(0, 0, 0, 0.65),
+    0 2px 10px -2px rgba(0, 0, 0, 0.4);
+  --glass-shadow-hover: 0 14px 34px -10px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(56, 189, 248, 0.18);
 
   --focus-ring: #56ccf2;
 }
@@ -107,19 +110,19 @@ body {
     radial-gradient(56rem 42rem at 52% 92%, var(--bg-glow-3), transparent 65%);
 }
 
-/* Subtle glossy specular sheen for glass containers */
+/* Calm content card surface (single crisp hairline border, restrained depth) */
 .glass-surface {
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-highlight), var(--glass-shadow),
-    0 0 0 1px var(--glass-border-outer);
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-card);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
 }
 
+/* Elevated floating chrome (Header, BottomNav, Hero prompt bar, Modals, Compare tray) */
 .glass-surface-strong {
   background: var(--glass-bg-strong);
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--glass-border-chrome);
   box-shadow: var(--glass-highlight), var(--glass-shadow),
     0 0 0 1px var(--glass-border-outer);
   backdrop-filter: blur(26px) saturate(180%);
@@ -129,9 +132,8 @@ body {
 .glass-surface-subtle {
   background: var(--glass-bg-subtle);
   border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-highlight), 0 0 0 1px var(--glass-border-outer);
-  backdrop-filter: blur(14px) saturate(145%);
-  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
 }
 
 .glass-interactive {
@@ -143,8 +145,8 @@ body {
 }
 
 .glass-interactive:hover {
-  box-shadow: var(--glass-highlight), var(--glass-shadow-hover),
-    0 0 0 1px var(--glass-border-outer);
+  border-color: var(--glass-border-outer);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-hover);
 }
 
 .glass-input {
