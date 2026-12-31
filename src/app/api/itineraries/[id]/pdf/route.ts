@@ -1,6 +1,11 @@
 import React from "react";
 import { NextResponse, type NextRequest } from "next/server";
 import { renderToBuffer } from "@react-pdf/renderer";
+import { registerStdFonts as registerCjsStdFonts, type StandardFontData } from "pdfkit";
+import Helvetica from "pdfkit/standard-fonts/Helvetica";
+import HelveticaBold from "pdfkit/standard-fonts/HelveticaBold";
+import HelveticaOblique from "pdfkit/standard-fonts/HelveticaOblique";
+import HelveticaBoldOblique from "pdfkit/standard-fonts/HelveticaBoldOblique";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth/requireUser";
 import {
@@ -15,6 +20,59 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const idSchema = z.string().uuid();
+
+let stdFontsRegistered = false;
+
+function unwrapFont(mod: unknown): StandardFontData {
+  if (
+    mod &&
+    typeof mod === "object" &&
+    "default" in mod &&
+    (mod as { default?: unknown }).default
+  ) {
+    return (mod as { default: StandardFontData }).default;
+  }
+  return mod as StandardFontData;
+}
+
+/**
+ * Registers Helvetica font variants in BOTH CJS and ESM instances of pdfkit
+ * (@react-pdf/renderer is ESM and imports pdfkit.node.mjs) so serverless
+ * environments like Vercel never fail looking up standard font files on disk.
+ */
+async function ensurePdfStandardFonts(): Promise<void> {
+  if (stdFontsRegistered) return;
+
+  const fonts: StandardFontData[] = [
+    unwrapFont(Helvetica),
+    unwrapFont(HelveticaBold),
+    unwrapFont(HelveticaOblique),
+    unwrapFont(HelveticaBoldOblique),
+  ];
+
+  try {
+    registerCjsStdFonts(...fonts);
+  } catch {
+    // Ignore if CJS entrypoint differs
+  }
+
+  try {
+    // Native Node ESM import (bypasses bundler CJS rewrite) to reach the exact
+    // pdfkit.node.mjs singleton loaded by @react-pdf/renderer.
+    const nativeImport = new Function(
+      "specifier",
+      "return import(specifier)"
+    ) as (specifier: string) => Promise<{
+      registerStdFonts?: (...f: StandardFontData[]) => void;
+    }>;
+    const esmPdfkit = await nativeImport("pdfkit");
+    esmPdfkit.registerStdFonts?.(...fonts);
+  } catch {
+    // outputFileTracingIncludes also ships standard-fonts/*.cjs on disk
+  }
+
+  stdFontsRegistered = true;
+}
 
 // React-PDF supports JPEG and PNG reliably. Verify magic bytes so mislabelled
 // WebP/HTML/SVG responses never crash PDF generation.
@@ -119,6 +177,7 @@ export async function GET(
     .slice(0, 3);
 
   try {
+    await ensurePdfStandardFonts();
     const docElement = React.createElement(ItineraryDocument, {
       itinerary,
       data: structured,
