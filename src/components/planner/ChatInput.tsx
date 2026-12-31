@@ -58,6 +58,7 @@ export function ChatInput({
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder="Ask for destinations, flights, hotels, or a full day-by-day itinerary..."
+        style={{ outline: "none", boxShadow: "none" }}
         className="bare-input max-h-40 min-h-[42px] flex-1 resize-none border-0 bg-transparent px-3 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none sm:text-[15px]"
       />
 

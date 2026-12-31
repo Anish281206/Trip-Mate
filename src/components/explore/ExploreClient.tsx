@@ -34,12 +34,6 @@ interface ExploreClientProps {
   initialFeatured: CachedResult<HomepageFeaturedPayload>;
 }
 
-function defaultFutureDate(daysAhead: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() + daysAhead);
-  return d.toISOString().slice(0, 10);
-}
-
 function applyClientFilters(
   offers: ComparableOffer[],
   filters: ExploreFilters,
@@ -133,8 +127,8 @@ export function ExploreClient({
   const [formValues, setFormValues] = useState<SearchFormValues>(() => ({
     origin: defaultOrigin,
     destination: "",
-    startDate: defaultFutureDate(21),
-    endDate: defaultFutureDate(24),
+    startDate: "",
+    endDate: "",
     adults: 2,
   }));
 

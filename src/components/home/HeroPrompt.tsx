@@ -71,6 +71,7 @@ export function HeroPrompt({ origin, currency }: { origin: string; currency: str
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="e.g. 5 days in Bali under ₹60,000 from Mumbai in April"
+            style={{ outline: "none", boxShadow: "none" }}
             className="bare-input h-12 flex-1 rounded-full border-0 bg-transparent px-4 text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none sm:text-base"
           />
           <GlassButton type="submit" size="lg" className="w-full sm:w-auto">

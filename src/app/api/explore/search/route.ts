@@ -21,6 +21,12 @@ function futureIsoDate(daysAhead: number): string {
   return d.toISOString().slice(0, 10);
 }
 
+function addDaysIso(baseIso: string, days: number): string {
+  const d = new Date(`${baseIso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
 const CACHE_HEADERS = {
   "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
 };
@@ -63,7 +69,7 @@ export async function GET(request: NextRequest) {
   const today = new Date().toISOString().slice(0, 10);
 
   const startDate = q.startDate ?? futureIsoDate(21);
-  const endDate = q.endDate ?? futureIsoDate(24);
+  const endDate = q.endDate ?? addDaysIso(startDate, 3);
 
   if (startDate < today) {
     return NextResponse.json(
