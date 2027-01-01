@@ -55,7 +55,8 @@ export async function refreshHomepageCache(
   const cacheKey = getHomepageCacheKey(origin, currency);
   const warnings: string[] = [];
 
-  // 1. Check if already fresh (< 24h) unless forced
+  // 1. Check if already fresh (< 18h so a daily cron never skips due to
+  //    ±1h jitter) unless forced
   if (!forceRefresh) {
     const { data: existing } = await admin
       .from("search_cache")
@@ -64,8 +65,33 @@ export async function refreshHomepageCache(
       .maybeSingle();
 
     if (existing) {
-      const expiresMs = new Date(existing.expires_at).getTime();
-      if (Number.isFinite(expiresMs) && expiresMs > Date.now()) {
+      const fetchedMs = new Date(existing.fetched_at).getTime();
+      const freshWindowMs = 18 * 60 * 60 * 1000;
+      if (Number.isFinite(fetchedMs) && Date.now() - fetchedMs < freshWindowMs) {
+        return {
+          ok: true,
+          data: existing.response_data as HomepageFeaturedPayload,
+          meta: {
+            source: "serpapi",
+            fetchedAt: existing.fetched_at,
+            expiresAt: existing.expires_at,
+            isStale: false,
+          },
+        };
+      }
+
+      // Claim a 5-minute lease in DB so concurrent visitors never trigger
+      // duplicate SerpApi refreshes at the same time.
+      const leaseIso = new Date(Date.now() + 5 * 60 * 1000).toISOString();
+      const { data: leased } = await admin
+        .from("search_cache")
+        .update({ expires_at: leaseIso })
+        .eq("cache_key", cacheKey)
+        .lte("expires_at", new Date().toISOString())
+        .select("cache_key")
+        .maybeSingle();
+
+      if (!leased && new Date(existing.expires_at).getTime() > Date.now()) {
         return {
           ok: true,
           data: existing.response_data as HomepageFeaturedPayload,
@@ -109,55 +135,64 @@ export async function refreshHomepageCache(
   const defaultCheckIn = formatDateIso(addDays(new Date(), 30));
   const defaultCheckOut = formatDateIso(addDays(new Date(), 33));
 
-  // 3. Fetch real hotels & flights for the top 2 destinations to build honest
-  //    Hotel cards + Estimated Packages (max 4 extra SerpApi calls/day)
+  // 3. Fetch real hotels & flights for the top 2 destinations IN PARALLEL
+  //    (~4-5s total instead of ~18s sequentially, preventing Vercel timeouts)
   const topForEnrichment = destinations
     .filter((d) => Boolean(d.name))
     .slice(0, 2);
 
-  for (const dest of topForEnrichment) {
-    const checkIn = dest.startDate ?? defaultCheckIn;
-    const checkOut =
-      dest.endDate && new Date(dest.endDate).getTime() > new Date(checkIn).getTime()
-        ? dest.endDate
-        : defaultCheckOut;
+  await Promise.all(
+    topForEnrichment.map(async (dest) => {
+      const checkIn = dest.startDate ?? defaultCheckIn;
+      const checkOut =
+        dest.endDate &&
+        new Date(dest.endDate).getTime() > new Date(checkIn).getTime()
+          ? dest.endDate
+          : defaultCheckOut;
 
-    const hotelRes = await searchHotels({
-      query: dest.country ? `${dest.name}, ${dest.country}` : dest.name,
-      checkInDate: checkIn,
-      checkOutDate: checkOut,
-      adults: 2,
-      currency,
-      forceRefresh,
-    });
+      const [hotelRes, flightRes] = await Promise.all([
+        searchHotels({
+          query: dest.country ? `${dest.name}, ${dest.country}` : dest.name,
+          checkInDate: checkIn,
+          checkOutDate: checkOut,
+          adults: 2,
+          currency,
+          forceRefresh,
+        }),
+        dest.airportCode
+          ? searchFlights({
+              origin,
+              destination: dest.airportCode,
+              outboundDate: checkIn,
+              returnDate: checkOut,
+              adults: 1,
+              currency,
+              forceRefresh,
+            })
+          : Promise.resolve(null),
+      ]);
 
-    if (hotelRes.ok) {
+      if (!hotelRes.ok) {
+        warnings.push(`Hotels for ${dest.name} unavailable (${hotelRes.error}).`);
+        return;
+      }
+
       if (hotelRes.meta.isStale && hotelRes.meta.staleReason) {
         warnings.push(hotelRes.meta.staleReason);
       }
+
       const pickedHotels = hotelRes.data.slice(0, 3);
       hotels.push(...pickedHotels);
 
-      // Pair with live Google Flights if airport code is present
       let flightOffers = [] as EstimatedPackage["flight"][];
-      if (dest.airportCode) {
-        const flightRes = await searchFlights({
-          origin,
-          destination: dest.airportCode,
-          outboundDate: checkIn,
-          returnDate: checkOut,
-          adults: 1,
-          currency,
-          forceRefresh,
-        });
-
-        if (flightRes.ok) {
-          flightOffers = flightRes.data.slice(0, 2);
-        } else {
-          const fallbackFlight = synthesizeExploreFlightOffer(dest, origin);
-          if (fallbackFlight) {
-            flightOffers = [fallbackFlight];
-          }
+      if (flightRes && flightRes.ok) {
+        flightOffers = flightRes.data.slice(0, 2);
+      } else {
+        const fallbackFlight = synthesizeExploreFlightOffer(dest, origin);
+        if (fallbackFlight) {
+          flightOffers = [fallbackFlight];
+        }
+        if (flightRes && !flightRes.ok) {
           warnings.push(
             `Live flights for ${dest.name} unavailable (${flightRes.error}).`
           );
@@ -177,10 +212,8 @@ export async function refreshHomepageCache(
         });
         packages.push(...built);
       }
-    } else {
-      warnings.push(`Hotels for ${dest.name} unavailable (${hotelRes.error}).`);
-    }
-  }
+    })
+  );
 
   const nowIso = new Date().toISOString();
   const expiresIso = new Date(Date.now() + CACHE_TTL_MS.homepage).toISOString();
