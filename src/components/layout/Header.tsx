@@ -108,18 +108,18 @@ export function Header({ initialUser = null }: { initialUser?: HeaderUser | null
   };
 
   return (
-    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
-      <div className="glass-surface-strong mx-auto flex h-15 max-w-6xl items-center justify-between gap-3 rounded-full px-4 sm:px-6">
+    <header className="sticky top-0 z-40 px-2.5 pt-2.5 sm:px-6 sm:pt-4">
+      <div className="glass-surface-strong mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 rounded-full px-3 sm:h-15 sm:gap-3 sm:px-6 2xl:max-w-7xl">
         <Link
           href="/"
           prefetch
           aria-label="Tripmate home"
-          className="rounded-full pr-2 transition-opacity hover:opacity-90"
+          className="min-w-0 shrink-0 rounded-full pr-1 transition-opacity hover:opacity-90 sm:pr-2"
         >
           <TripmateLogo />
         </Link>
 
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           <ThemeToggle />
 
           {!authReady ? (
@@ -195,18 +195,18 @@ export function Header({ initialUser = null }: { initialUser?: HeaderUser | null
               </AnimatePresence>
             </div>
           ) : (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <Link
                 href="/auth?mode=login"
                 prefetch
-                className="glass-surface-subtle glass-interactive inline-flex h-10 items-center justify-center rounded-full px-3.5 text-sm font-semibold text-ink-primary sm:px-4"
+                className="glass-surface-subtle glass-interactive inline-flex h-9 items-center justify-center rounded-full px-3 text-xs font-semibold text-ink-primary sm:h-10 sm:px-4 sm:text-sm"
               >
                 Log in
               </Link>
               <Link
                 href="/auth?mode=signup"
                 prefetch
-                className="inline-flex h-10 items-center justify-center rounded-full border border-white/25 bg-[#007BA7] px-3.5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_8px_20px_-8px_rgba(0,123,167,0.62)] transition-all hover:bg-[#006388] dark:hover:bg-[#0a93c4] sm:px-4"
+                className="inline-flex h-9 items-center justify-center rounded-full border border-white/25 bg-[#007BA7] px-3 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_8px_20px_-8px_rgba(0,123,167,0.62)] transition-all hover:bg-[#006388] dark:hover:bg-[#0a93c4] sm:h-10 sm:px-4 sm:text-sm"
               >
                 Sign up
               </Link>

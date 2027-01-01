@@ -167,7 +167,7 @@ export function SearchBar({
             min={todayIso}
             value={values.startDate}
             onChange={(e) => onValuesChange({ startDate: e.target.value })}
-            className="glass-input h-11 w-full rounded-2xl px-3 text-xs sm:text-sm"
+            className="glass-input h-11 w-full min-w-0 rounded-2xl px-3 text-xs sm:text-sm"
           />
         </div>
 
@@ -184,7 +184,7 @@ export function SearchBar({
             min={values.startDate || todayIso}
             value={values.endDate}
             onChange={(e) => onValuesChange({ endDate: e.target.value })}
-            className="glass-input h-11 w-full rounded-2xl px-3 text-xs sm:text-sm"
+            className="glass-input h-11 w-full min-w-0 rounded-2xl px-3 text-xs sm:text-sm"
           />
         </div>
 

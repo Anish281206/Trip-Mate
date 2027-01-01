@@ -35,9 +35,9 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Primary navigation"
-      className="bottom-safe-nav fixed inset-x-0 z-40 flex justify-center px-4 pointer-events-none"
+      className="bottom-safe-nav fixed inset-x-0 z-40 flex justify-center px-3 pointer-events-none sm:px-4"
     >
-      <ul className="glass-surface-strong pointer-events-auto flex items-center gap-1 rounded-full p-1.5 sm:gap-1.5">
+      <ul className="glass-surface-strong pointer-events-auto flex max-w-[calc(100vw-1.5rem)] items-center gap-0.5 rounded-full p-1.5 sm:gap-1.5">
         {NAV_ITEMS.map(({ href, label, icon: Icon, match }) => {
           const active = match(pathname);
 
@@ -48,7 +48,7 @@ export function BottomNav() {
                 prefetch
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative isolate z-10 flex h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors sm:px-5",
+                  "relative isolate z-10 flex h-11 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors sm:gap-2 sm:px-5 sm:text-sm",
                   active
                     ? "text-white"
                     : "text-ink-secondary hover:text-ink-primary"

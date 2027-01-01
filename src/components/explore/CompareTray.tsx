@@ -54,17 +54,17 @@ export function CompareTray({ items, onRemove, onClear }: CompareTrayProps) {
 
   return (
     <>
-      {/* Floating tray coordinated cleanly above the bottom navbar */}
-      <div className="fixed inset-x-0 bottom-20 z-30 flex justify-center px-4 pointer-events-none">
-        <div className="glass-surface-strong pointer-events-auto flex w-full max-w-xl items-center justify-between gap-3 rounded-full border-[#007BA7]/30 px-3.5 py-2 shadow-xl">
-          <div className="flex min-w-0 items-center gap-2.5">
+      {/* Floating tray coordinated cleanly above the bottom navbar on all screen sizes */}
+      <div className="fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] z-30 flex justify-center px-3 pointer-events-none sm:px-4">
+        <div className="glass-surface-strong pointer-events-auto flex w-full max-w-xl items-center justify-between gap-2 rounded-full border-[#007BA7]/30 px-3 py-2 shadow-xl sm:gap-3 sm:px-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#007BA7] text-white">
               <Scale className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="text-xs font-bold text-ink-primary sm:text-sm">
-                {items.length} offer{items.length > 1 ? "s" : ""} selected
-                <span className="ml-1.5 text-xs font-normal text-ink-muted">
+              <p className="truncate text-xs font-bold text-ink-primary sm:text-sm">
+                {items.length} selected
+                <span className="ml-1.5 hidden text-xs font-normal text-ink-muted sm:inline">
                   (max 4)
                 </span>
               </p>
@@ -74,17 +74,19 @@ export function CompareTray({ items, onRemove, onClear }: CompareTrayProps) {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={onClear}
-              className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-semibold text-ink-secondary hover:bg-rose-500/12 hover:text-rose-600 dark:hover:text-rose-300"
+              aria-label="Clear comparison"
+              className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-full px-2.5 text-xs font-semibold text-ink-secondary hover:bg-rose-500/12 hover:text-rose-600 sm:px-3 dark:hover:text-rose-300"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-              Clear
+              <span className="hidden sm:inline">Clear</span>
             </button>
             <GlassButton size="sm" onClick={() => setModalOpen(true)}>
-              Compare side-by-side
+              <span className="sm:hidden">Compare</span>
+              <span className="hidden sm:inline">Compare side-by-side</span>
             </GlassButton>
           </div>
         </div>
@@ -143,8 +145,11 @@ export function CompareTray({ items, onRemove, onClear }: CompareTrayProps) {
                 </button>
               </div>
 
-              <div className="overflow-auto p-4 sm:p-6">
-                <table className="w-full min-w-[640px] border-collapse text-left text-xs sm:text-sm">
+              <div className="overflow-auto p-3 sm:p-6">
+                <p className="mb-2 text-[11px] font-medium text-ink-muted md:hidden">
+                  Swipe left or right to compare all providers →
+                </p>
+                <table className="w-full min-w-[580px] border-collapse text-left text-xs sm:text-sm">
                   <thead>
                     <tr className="border-b border-[#007BA7]/15 dark:border-white/10">
                       <th className="w-36 py-3 pr-3 text-xs font-bold tracking-wider text-ink-muted uppercase">

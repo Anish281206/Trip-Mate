@@ -408,13 +408,13 @@ export function LoginForm({
               aria-selected={active}
               onClick={() => handleMethodChange(id)}
               className={cn(
-                "flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-semibold transition-all",
+                "flex h-9 cursor-pointer items-center justify-center gap-1 rounded-xl px-1.5 text-[11px] font-semibold transition-all sm:gap-1.5 sm:px-2 sm:text-xs",
                 active
                   ? "bg-[#007BA7] text-white shadow-sm"
                   : "text-ink-secondary hover:text-ink-primary"
               )}
             >
-              <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <Icon className="hidden h-3.5 w-3.5 shrink-0 sm:inline" aria-hidden="true" />
               <span className="truncate">{label}</span>
             </button>
           );

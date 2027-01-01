@@ -6,7 +6,7 @@ import remarkGfm from "remark-gfm";
 
 export function MarkdownRenderer({ content }: { content: string }) {
   return (
-    <div className="space-y-3 text-sm leading-relaxed text-ink-primary sm:text-[15px]">
+    <div className="space-y-3 break-words text-sm leading-relaxed text-ink-primary sm:text-[15px]">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{

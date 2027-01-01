@@ -66,7 +66,7 @@ export default function RootLayout({
             <Header />
             <main
               id="main-content"
-              className="pb-safe-nav mx-auto w-full max-w-6xl flex-1 px-4 pt-6 sm:px-6 sm:pt-10"
+              className="pb-safe-nav mx-auto w-full max-w-6xl flex-1 px-3.5 pt-5 sm:px-6 sm:pt-9 2xl:max-w-7xl"
             >
               {children}
             </main>

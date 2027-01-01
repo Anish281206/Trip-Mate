@@ -324,7 +324,7 @@ export function PlannerShell({
     chats.find((c) => c.id === activeChatId)?.title ?? "New Trip Plan";
 
   return (
-    <div className="flex h-[calc(100dvh-11.5rem)] min-h-[520px] gap-3 sm:gap-4">
+    <div className="flex h-[calc(100dvh-10.5rem)] min-h-[400px] gap-3 sm:h-[calc(100dvh-11.5rem)] sm:min-h-[520px] sm:gap-4">
       <ChatSidebar
         chats={chats}
         activeChatId={activeChatId}

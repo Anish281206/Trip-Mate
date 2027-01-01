@@ -5,7 +5,7 @@ export function TripmateMark({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "relative inline-flex h-9 w-9 shrink-0 overflow-hidden rounded-2xl bg-[#007BA7] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_14px_-6px_rgba(0,123,167,0.55)]",
+        "relative inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_6px_14px_-6px_rgba(0,123,167,0.55)]",
         className
       )}
       aria-hidden="true"
@@ -14,6 +14,8 @@ export function TripmateMark({ className }: { className?: string }) {
       <img
         src="/brand/logo.png"
         alt=""
+        width={36}
+        height={36}
         className="h-full w-full object-cover"
       />
     </span>
