@@ -28,7 +28,7 @@ export const GlassInput = React.forwardRef<HTMLInputElement, GlassInputProps>(
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${inputId}-error` : undefined}
           className={cn(
-            "glass-input h-11 w-full rounded-2xl px-4 text-sm",
+            "glass-input h-10 w-full rounded-[10px] px-3 text-sm",
             error && "border-rose-500/80 dark:border-rose-400/80",
             className
           )}

@@ -35,10 +35,10 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Primary navigation"
-      style={{ bottom: "calc(0.875rem + env(safe-area-inset-bottom, 0px))" }}
-      className="fixed inset-x-0 z-50 flex justify-center px-3 pointer-events-none will-change-transform sm:px-4"
+      style={{ bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))" }}
+      className="fixed inset-x-0 z-50 flex justify-center px-4 pointer-events-none will-change-transform"
     >
-      <ul className="glass-surface-strong pointer-events-auto flex max-w-[calc(100vw-1.5rem)] items-center gap-0.5 rounded-full p-1.5 sm:gap-1.5">
+      <ul className="glass-surface-strong pointer-events-auto flex max-w-[calc(100vw-2rem)] items-center gap-1 rounded-2xl p-1.5">
         {NAV_ITEMS.map(({ href, label, icon: Icon, match }) => {
           const active = match(pathname);
 
@@ -49,7 +49,7 @@ export function BottomNav() {
                 prefetch
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative isolate z-10 flex h-11 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors sm:gap-2 sm:px-5 sm:text-sm",
+                  "relative isolate z-10 flex h-10 items-center gap-2 rounded-[10px] px-3 text-xs font-medium transition-colors duration-150 sm:px-4 sm:text-sm",
                   active
                     ? "text-white"
                     : "text-ink-secondary hover:text-ink-primary"
@@ -58,16 +58,19 @@ export function BottomNav() {
                 {active ? (
                   <motion.span
                     layoutId="bottom-nav-active-pill"
-                    transition={
-                      prefersReducedMotion
-                        ? { duration: 0 }
-                        : { type: "spring", stiffness: 420, damping: 32 }
-                    }
-                    className="absolute inset-0 z-0 rounded-full bg-[#007BA7] shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_18px_-6px_rgba(0,123,167,0.68)]"
+                    transition={{
+                      duration: prefersReducedMotion ? 0 : 0.24,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="absolute inset-0 z-0 rounded-[10px] bg-[#007BA7] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
                     aria-hidden="true"
                   />
                 ) : null}
-                <Icon className="relative z-10 h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                <Icon
+                  className="relative z-10 h-4 w-4 shrink-0"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
                 <span className="relative z-10 whitespace-nowrap">{label}</span>
               </Link>
             </li>

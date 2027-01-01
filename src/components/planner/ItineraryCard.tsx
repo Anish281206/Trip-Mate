@@ -49,16 +49,16 @@ export function ItineraryCard({
 
   return (
     <div className="space-y-2 pt-2">
-      <div className="glass-surface-strong flex flex-col justify-between gap-3 rounded-2xl border-[#007BA7]/30 p-4 sm:flex-row sm:items-center">
-        <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#007BA7] text-white shadow-sm">
-            <FileCheck2 className="h-5 w-5" aria-hidden="true" />
+      <div className="glass-surface-strong flex flex-col justify-between gap-3 rounded-xl p-4 sm:flex-row sm:items-center">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#007BA7] text-white">
+            <FileCheck2 className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <p className="text-xs font-semibold tracking-wide text-brand-accent uppercase">
-              Itinerary Ready
+            <p className="text-xs font-medium text-ink-muted">
+              Itinerary ready
             </p>
-            <p className="truncate text-sm font-bold text-ink-primary">
+            <p className="truncate text-sm font-medium text-ink-primary">
               {title}
             </p>
           </div>
@@ -72,12 +72,12 @@ export function ItineraryCard({
         >
           {downloading ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              Building PDF...
+              <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} aria-hidden="true" />
+              Building PDF
             </>
           ) : (
             <>
-              <Download className="h-4 w-4" aria-hidden="true" />
+              <Download className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               Download PDF
             </>
           )}

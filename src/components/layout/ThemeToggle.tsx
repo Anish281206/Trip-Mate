@@ -30,40 +30,40 @@ export function ThemeToggle() {
         prefersReducedMotion || pulseKey === 0
           ? { scaleX: 1, scaleY: 1 }
           : {
-              scaleX: [1, 1.32, 0.82, 1.1, 0.96, 1],
-              scaleY: [1, 0.72, 1.24, 0.92, 1.04, 1],
+              scaleX: [1, 1.3, 0.84, 1.08, 0.97, 1],
+              scaleY: [1, 0.74, 1.22, 0.93, 1.03, 1],
             }
       }
       transition={{
-        duration: prefersReducedMotion ? 0 : 0.48,
+        duration: prefersReducedMotion ? 0 : 0.44,
         times: [0, 0.2, 0.45, 0.68, 0.85, 1],
         ease: [0.22, 1, 0.36, 1],
       }}
-      whileTap={prefersReducedMotion ? undefined : { scaleX: 1.14, scaleY: 0.88 }}
-      className="glass-surface-subtle glass-interactive relative flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-primary origin-center"
+      whileTap={prefersReducedMotion ? undefined : { scaleX: 1.12, scaleY: 0.9 }}
+      className="glass-surface-subtle glass-interactive relative flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[10px] text-ink-secondary hover:text-ink-primary origin-center"
     >
       <AnimatePresence mode="wait" initial={false}>
         {isDark ? (
           <motion.span
             key="moon"
-            initial={prefersReducedMotion ? false : { rotate: -70, scale: 0.5, opacity: 0 }}
+            initial={prefersReducedMotion ? false : { rotate: -60, scale: 0.6, opacity: 0 }}
             animate={{ rotate: 0, scale: 1, opacity: 1 }}
-            exit={prefersReducedMotion ? undefined : { rotate: 70, scale: 0.5, opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
-            className="flex items-center justify-center text-[#56CCF2]"
+            exit={prefersReducedMotion ? undefined : { rotate: 60, scale: 0.6, opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
+            className="flex items-center justify-center"
           >
-            <Moon className="h-[18px] w-[18px]" aria-hidden="true" />
+            <Moon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           </motion.span>
         ) : (
           <motion.span
             key="sun"
-            initial={prefersReducedMotion ? false : { rotate: 70, scale: 0.5, opacity: 0 }}
+            initial={prefersReducedMotion ? false : { rotate: 60, scale: 0.6, opacity: 0 }}
             animate={{ rotate: 0, scale: 1, opacity: 1 }}
-            exit={prefersReducedMotion ? undefined : { rotate: -70, scale: 0.5, opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
-            className="flex items-center justify-center text-[#007BA7]"
+            exit={prefersReducedMotion ? undefined : { rotate: -60, scale: 0.6, opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
+            className="flex items-center justify-center"
           >
-            <Sun className="h-[18px] w-[18px]" aria-hidden="true" />
+            <Sun className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           </motion.span>
         )}
       </AnimatePresence>

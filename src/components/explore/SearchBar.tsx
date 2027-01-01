@@ -17,7 +17,7 @@ import type { ExploreTab } from "@/lib/validation/explore";
 const TAB_ITEMS: Array<{
   id: ExploreTab;
   label: string;
-  Icon: React.ComponentType<{ className?: string }>;
+  Icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
 }> = [
   { id: "destinations", label: "Destinations", Icon: Compass },
   { id: "hotels", label: "Hotels", Icon: Building2 },
@@ -55,12 +55,12 @@ export function SearchBar({
   const todayIso = new Date().toISOString().slice(0, 10);
 
   return (
-    <div className="glass-surface space-y-4 rounded-3xl p-4 sm:p-6">
+    <div className="glass-surface space-y-4 rounded-2xl p-4 sm:p-5">
       {/* Category tabs */}
       <div
         role="tablist"
         aria-label="Explore category"
-        className="glass-surface-subtle grid grid-cols-2 gap-1 rounded-2xl p-1 sm:grid-cols-4"
+        className="glass-surface-subtle grid grid-cols-2 gap-1 rounded-xl p-1 sm:grid-cols-4"
       >
         {TAB_ITEMS.map(({ id, label, Icon }) => {
           const active = activeTab === id;
@@ -72,7 +72,7 @@ export function SearchBar({
               aria-selected={active}
               onClick={() => onTabChange(id)}
               className={cn(
-                "relative isolate z-10 flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl px-3 text-xs font-semibold transition-colors sm:text-sm",
+                "relative isolate z-10 flex h-9 cursor-pointer items-center justify-center gap-2 rounded-lg px-3 text-xs font-medium transition-colors duration-150 sm:text-sm",
                 active
                   ? "text-white"
                   : "text-ink-secondary hover:text-ink-primary"
@@ -81,16 +81,15 @@ export function SearchBar({
               {active ? (
                 <motion.span
                   layoutId="explore-tab-pill"
-                  transition={
-                    prefersReducedMotion
-                      ? { duration: 0 }
-                      : { type: "spring", stiffness: 420, damping: 32 }
-                  }
-                  className="absolute inset-0 z-0 rounded-xl bg-[#007BA7] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_-6px_rgba(0,123,167,0.65)]"
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.22,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="absolute inset-0 z-0 rounded-lg bg-[#007BA7] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
                   aria-hidden="true"
                 />
               ) : null}
-              <Icon className="relative z-10 h-4 w-4 shrink-0" aria-hidden="true" />
+              <Icon className="relative z-10 h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
               <span className="relative z-10">{label}</span>
             </button>
           );
@@ -109,7 +108,7 @@ export function SearchBar({
           <div className="lg:col-span-2">
             <label
               htmlFor="explore-origin"
-              className="mb-1 block text-xs font-semibold text-ink-secondary"
+              className="mb-1.5 block text-xs font-medium text-ink-secondary"
             >
               From (IATA)
             </label>
@@ -122,7 +121,7 @@ export function SearchBar({
               }
               placeholder="BOM"
               maxLength={20}
-              className="glass-input h-11 w-full rounded-2xl px-3.5 text-sm font-semibold uppercase"
+              className="glass-input h-10 w-full rounded-[10px] px-3 font-mono text-sm font-medium uppercase"
             />
           </div>
         ) : null}
@@ -130,12 +129,12 @@ export function SearchBar({
         <div className={showOrigin ? "lg:col-span-3" : "lg:col-span-5"}>
           <label
             htmlFor="explore-destination"
-            className="mb-1 block text-xs font-semibold text-ink-secondary"
+            className="mb-1.5 block text-xs font-medium text-ink-secondary"
           >
             {activeTab === "destinations"
-              ? "Filter destination (optional)"
+              ? "Destination (optional)"
               : activeTab === "flights"
-                ? "To (City or IATA, e.g. Goa / GOI)"
+                ? "To (city or IATA)"
                 : "Destination city"}
           </label>
           <input
@@ -147,17 +146,17 @@ export function SearchBar({
               activeTab === "destinations"
                 ? "All destinations from BOM"
                 : activeTab === "flights"
-                  ? "Goa or GOI, Dubai or DXB..."
-                  : "Goa, Jaipur, Bali, Dubai..."
+                  ? "Goa or GOI, Dubai or DXB"
+                  : "Goa, Jaipur, Bali, Dubai"
             }
-            className="glass-input h-11 w-full rounded-2xl px-3.5 text-sm"
+            className="glass-input h-10 w-full rounded-[10px] px-3 text-sm"
           />
         </div>
 
         <div className="lg:col-span-2">
           <label
             htmlFor="explore-start-date"
-            className="mb-1 block text-xs font-semibold text-ink-secondary"
+            className="mb-1.5 block text-xs font-medium text-ink-secondary"
           >
             {activeTab === "hotels" ? "Check-in" : "Departure"}
           </label>
@@ -167,14 +166,14 @@ export function SearchBar({
             min={todayIso}
             value={values.startDate}
             onChange={(e) => onValuesChange({ startDate: e.target.value })}
-            className="glass-input h-11 w-full min-w-0 rounded-2xl px-3 text-xs sm:text-sm"
+            className="glass-input h-10 w-full min-w-0 rounded-[10px] px-3 font-mono text-xs sm:text-sm"
           />
         </div>
 
         <div className="lg:col-span-2">
           <label
             htmlFor="explore-end-date"
-            className="mb-1 block text-xs font-semibold text-ink-secondary"
+            className="mb-1.5 block text-xs font-medium text-ink-secondary"
           >
             {activeTab === "hotels" ? "Check-out" : "Return"}
           </label>
@@ -184,14 +183,14 @@ export function SearchBar({
             min={values.startDate || todayIso}
             value={values.endDate}
             onChange={(e) => onValuesChange({ endDate: e.target.value })}
-            className="glass-input h-11 w-full min-w-0 rounded-2xl px-3 text-xs sm:text-sm"
+            className="glass-input h-10 w-full min-w-0 rounded-[10px] px-3 font-mono text-xs sm:text-sm"
           />
         </div>
 
         <div className="lg:col-span-1">
           <label
             htmlFor="explore-adults"
-            className="mb-1 block text-xs font-semibold text-ink-secondary"
+            className="mb-1.5 block text-xs font-medium text-ink-secondary"
           >
             Guests
           </label>
@@ -206,7 +205,7 @@ export function SearchBar({
                 adults: Math.max(1, Math.min(9, Number(e.target.value) || 1)),
               })
             }
-            className="glass-input h-11 w-full rounded-2xl px-3 text-center text-sm"
+            className="glass-input h-10 w-full rounded-[10px] px-3 text-center font-mono text-sm"
           />
         </div>
 
@@ -214,16 +213,16 @@ export function SearchBar({
           <GlassButton
             type="submit"
             disabled={loading}
-            className="h-11 w-full"
+            className="h-10 w-full"
           >
             {loading ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                Searching...
+                <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} aria-hidden="true" />
+                Searching
               </>
             ) : (
               <>
-                <Search className="h-4 w-4" aria-hidden="true" />
+                <Search className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 Search live
               </>
             )}

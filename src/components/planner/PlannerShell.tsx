@@ -339,19 +339,19 @@ export function PlannerShell({
 
       <section
         aria-label="AI Trip Planner Conversation"
-        className="glass-surface flex min-w-0 flex-1 flex-col overflow-hidden rounded-3xl"
+        className="glass-surface flex min-w-0 flex-1 flex-col overflow-hidden rounded-2xl"
       >
         {/* Top conversation bar */}
-        <div className="flex items-center justify-between gap-2 border-b border-[#007BA7]/12 px-3.5 py-2.5 sm:px-5 dark:border-white/10">
+        <div className="flex h-14 items-center justify-between gap-2 border-b border-black/8 px-4 sm:px-5 dark:border-white/8">
           <div className="flex min-w-0 items-center gap-2">
             {/* Mobile drawer button */}
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(true)}
               aria-label="Open saved chats"
-              className="glass-surface-subtle flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-primary md:hidden"
+              className="glass-surface-subtle flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-ink-secondary hover:text-ink-primary md:hidden"
             >
-              <PanelLeft className="h-4 w-4" aria-hidden="true" />
+              <PanelLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </button>
 
             {/* Desktop reopen button when collapsed */}
@@ -361,13 +361,13 @@ export function PlannerShell({
                 onClick={() => setDesktopSidebarOpen(true)}
                 aria-label="Expand saved chats sidebar"
                 title="Show saved chats"
-                className="glass-surface-subtle hidden h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-primary md:flex"
+                className="glass-surface-subtle hidden h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-ink-secondary hover:text-ink-primary md:flex"
               >
-                <PanelLeft className="h-4 w-4" aria-hidden="true" />
+                <PanelLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </button>
             ) : null}
 
-            <h1 className="truncate text-sm font-bold text-ink-primary sm:text-base">
+            <h1 className="truncate text-sm font-medium text-ink-primary sm:text-base">
               {activeTitle}
             </h1>
           </div>
@@ -375,9 +375,9 @@ export function PlannerShell({
           <button
             type="button"
             onClick={handleNewChat}
-            className="glass-surface-subtle glass-interactive inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-ink-primary"
+            className="glass-surface-subtle glass-interactive inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-ink-primary"
           >
-            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+            <Plus className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
             New chat
           </button>
         </div>
@@ -385,8 +385,8 @@ export function PlannerShell({
         {/* Messages viewport */}
         {loadingChat ? (
           <div className="flex flex-1 items-center justify-center gap-2 text-sm text-ink-secondary">
-            <Loader2 className="h-4 w-4 animate-spin text-brand-accent" />
-            Loading conversation...
+            <Loader2 className="h-4 w-4 animate-spin text-ink-muted" strokeWidth={1.5} />
+            Loading conversation
           </div>
         ) : (
           <MessageList
@@ -397,7 +397,7 @@ export function PlannerShell({
         )}
 
         {/* Error & Input footer */}
-        <div className="space-y-2 border-t border-[#007BA7]/12 p-3 sm:p-4 dark:border-white/10">
+        <div className="space-y-2 border-t border-black/8 p-3 sm:p-4 dark:border-white/8">
           {error ? <StatusBanner tone="error">{error}</StatusBanner> : null}
           <ChatInput
             value={input}

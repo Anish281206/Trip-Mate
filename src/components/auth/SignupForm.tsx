@@ -205,32 +205,40 @@ export function SignupForm({ nextPath, onSwitchToLogin }: SignupFormProps) {
         error={fieldErrors.email}
       />
 
-      <div className="relative">
-        <GlassInput
-          label="Password"
-          type={showPassword ? "text" : "password"}
-          autoComplete="new-password"
-          placeholder="Min 8 chars, letter & number"
-          value={password}
-          onChange={(e) => {
-            setPassword(e.target.value);
-            clearFieldError("password");
-          }}
-          error={fieldErrors.password}
-          className="pr-11"
-        />
-        <button
-          type="button"
-          onClick={() => setShowPassword((prev) => !prev)}
-          aria-label={showPassword ? "Hide password" : "Show password"}
-          className="absolute right-3 top-[33px] flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ink-muted hover:text-ink-primary"
+      <div className="space-y-1.5">
+        <label
+          htmlFor="signup-password"
+          className="block text-sm font-medium text-ink-primary"
         >
-          {showPassword ? (
-            <EyeOff className="h-4 w-4" aria-hidden="true" />
-          ) : (
-            <Eye className="h-4 w-4" aria-hidden="true" />
-          )}
-        </button>
+          Password
+        </label>
+        <div className="relative">
+          <GlassInput
+            id="signup-password"
+            type={showPassword ? "text" : "password"}
+            autoComplete="new-password"
+            placeholder="Min 8 chars, letter and number"
+            value={password}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              clearFieldError("password");
+            }}
+            error={fieldErrors.password}
+            className="pr-10"
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((prev) => !prev)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            className="absolute right-2 top-1 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-ink-muted hover:text-ink-primary"
+          >
+            {showPassword ? (
+              <EyeOff className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+            ) : (
+              <Eye className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
 
       <GlassButton type="submit" disabled={submitting} className="w-full">

@@ -24,12 +24,12 @@ export function PriceBadge({
     <div className={cn("space-y-1", className)}>
       <div className="flex flex-wrap items-baseline gap-1.5 tabular-nums">
         {typeof amount === "number" ? (
-          <span className="text-lg font-bold tracking-tight text-ink-primary sm:text-xl">
+          <span className="font-mono text-lg font-medium text-ink-primary">
             {formatCurrency(amount, currency)}
           </span>
         ) : (
-          <span className="text-sm font-semibold text-ink-secondary">
-            View live rate
+          <span className="text-sm font-medium text-ink-secondary">
+            Live rate
           </span>
         )}
         {suffix ? (
@@ -37,16 +37,14 @@ export function PriceBadge({
         ) : null}
       </div>
 
-      <p className="truncate text-[11px] text-ink-muted tabular-nums">
-        <span className="font-medium text-ink-secondary">{source}</span>
+      <p className="truncate font-mono text-[11px] text-ink-muted tabular-nums">
+        <span className="text-ink-secondary">{source}</span>
         <span className="mx-1.5 opacity-50">·</span>
-        <span>Checked {formatCheckedAt(checkedAt)}</span>
+        <span>{formatCheckedAt(checkedAt)}</span>
         {isStale ? (
           <>
             <span className="mx-1.5 opacity-50">·</span>
-            <span className="font-semibold text-amber-700 dark:text-amber-300">
-              Cached
-            </span>
+            <span className="text-amber-700 dark:text-amber-300">Cached</span>
           </>
         ) : null}
       </p>

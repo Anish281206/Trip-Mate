@@ -33,27 +33,27 @@ export default async function PlannerPage({
     return (
       <div className="mx-auto max-w-lg py-8">
         <GlassCard variant="strong" className="space-y-5 text-center">
-          <TripmateMark className="mx-auto h-13 w-13 rounded-2xl" />
+          <TripmateMark className="mx-auto h-11 w-11 rounded-xl" />
           <div className="space-y-2">
-            <h1 className="text-2xl font-extrabold tracking-tight text-ink-primary">
+            <h1 className="text-2xl font-medium text-ink-primary">
               Sign in to use the AI Planner
             </h1>
             <p className="text-sm leading-relaxed text-ink-secondary">
               Your trip conversations and downloadable PDF itineraries are
-              privately saved to your account.
+              saved privately to your account.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
             <Link
               href={`/auth?mode=login&next=${encodeURIComponent(nextTarget)}`}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#007BA7] px-6 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_18px_-6px_rgba(0,123,167,0.6)] transition-colors hover:bg-[#006388]"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-[10px] bg-[#007BA7] px-5 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] transition-colors duration-150 hover:bg-[#006388]"
             >
-              <Lock className="h-4 w-4" aria-hidden="true" />
+              <Lock className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               Log in
             </Link>
             <Link
               href={`/auth?mode=signup&next=${encodeURIComponent(nextTarget)}`}
-              className="glass-surface-subtle glass-interactive inline-flex h-11 items-center justify-center rounded-full px-6 text-sm font-semibold text-ink-primary"
+              className="glass-surface-subtle glass-interactive inline-flex h-10 items-center justify-center rounded-[10px] px-5 text-sm font-medium text-ink-primary"
             >
               Create account
             </Link>

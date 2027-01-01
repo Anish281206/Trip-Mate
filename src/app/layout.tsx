@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { Header } from "@/components/layout/Header";
 import { BottomNav } from "@/components/layout/BottomNav";
@@ -7,24 +7,31 @@ import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600"],
   variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Tripmate — AI-Powered Trip Planning",
+    default: "Tripmate — Live-Fare Trip Planning",
     template: "%s · Tripmate",
   },
   description:
-    "Plan trips effortlessly with AI itineraries, live flight and hotel comparisons, and curated destinations powered by real-time travel data.",
+    "Plan trips with real-time flights, hotels, and local spots from BOM in INR, with side-by-side provider comparison and downloadable PDF itineraries.",
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eef6fa" },
-    { media: "(prefers-color-scheme: dark)", color: "#04101a" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f7fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0d14" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -52,7 +59,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={plusJakarta.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
@@ -66,7 +77,7 @@ export default function RootLayout({
             <Header />
             <main
               id="main-content"
-              className="pb-safe-nav mx-auto w-full max-w-6xl flex-1 px-3.5 pt-4 sm:px-6 sm:pt-9 2xl:max-w-7xl"
+              className="pb-safe-nav mx-auto w-full max-w-6xl flex-1 px-4 pt-6 sm:px-6 sm:pt-8 2xl:max-w-7xl"
             >
               {children}
             </main>

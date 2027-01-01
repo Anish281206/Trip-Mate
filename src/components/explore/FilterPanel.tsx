@@ -80,17 +80,18 @@ export function FilterPanel({
   return (
     <section
       aria-label="Filter results"
-      className="glass-surface-subtle space-y-3 rounded-3xl p-4"
+      className="glass-surface-subtle space-y-3 rounded-2xl p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-bold tracking-wide text-ink-primary uppercase">
+        <div className="flex items-center gap-2 text-xs font-medium text-ink-primary">
           <SlidersHorizontal
-            className="h-3.5 w-3.5 text-brand-accent"
+            className="h-4 w-4 text-ink-muted"
+            strokeWidth={1.5}
             aria-hidden="true"
           />
           <span>Filters</span>
-          <span className="rounded-full bg-[#007BA7]/12 px-2 py-0.5 text-[11px] font-semibold text-brand-accent normal-case dark:bg-white/10">
-            Showing {visibleCount} of {totalCount}
+          <span className="font-mono text-xs text-ink-muted tabular-nums">
+            {visibleCount} of {totalCount}
           </span>
         </div>
 
@@ -98,22 +99,22 @@ export function FilterPanel({
           <button
             type="button"
             onClick={() => onChange(DEFAULT_EXPLORE_FILTERS)}
-            className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-brand-accent hover:underline"
+            className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-brand-accent hover:underline"
           >
-            <RotateCcw className="h-3 w-3" aria-hidden="true" />
-            Reset filters
+            <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+            Reset
           </button>
         ) : null}
       </div>
 
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {/* Price */}
         <div>
           <label
             htmlFor="filter-price"
-            className="mb-1 block text-[11px] font-semibold text-ink-muted"
+            className="mb-1 block text-xs text-ink-muted"
           >
-            Max Price (INR)
+            Max price (INR)
           </label>
           <select
             id="filter-price"
@@ -124,7 +125,7 @@ export function FilterPanel({
                 maxPrice: e.target.value ? Number(e.target.value) : null,
               })
             }
-            className="glass-input h-10 w-full rounded-xl px-3 text-xs font-medium"
+            className="glass-input h-9 w-full rounded-lg px-3 text-xs font-medium"
           >
             {PRICE_OPTIONS.map((o) => (
               <option key={o.label} value={o.value}>
@@ -138,9 +139,9 @@ export function FilterPanel({
         <div>
           <label
             htmlFor="filter-rating"
-            className="mb-1 block text-[11px] font-semibold text-ink-muted"
+            className="mb-1 block text-xs text-ink-muted"
           >
-            Minimum Rating
+            Minimum rating
           </label>
           <select
             id="filter-rating"
@@ -152,7 +153,7 @@ export function FilterPanel({
                 minRating: e.target.value ? Number(e.target.value) : null,
               })
             }
-            className="glass-input h-10 w-full rounded-xl px-3 text-xs font-medium disabled:opacity-50"
+            className="glass-input h-9 w-full rounded-lg px-3 text-xs font-medium disabled:opacity-50"
           >
             {RATING_OPTIONS.map((o) => (
               <option key={o.label} value={o.value}>
@@ -166,7 +167,7 @@ export function FilterPanel({
         <div>
           <label
             htmlFor="filter-duration"
-            className="mb-1 block text-[11px] font-semibold text-ink-muted"
+            className="mb-1 block text-xs text-ink-muted"
           >
             Duration
           </label>
@@ -179,7 +180,7 @@ export function FilterPanel({
                 durationBucket: e.target.value as ExploreFilters["durationBucket"],
               })
             }
-            className="glass-input h-10 w-full rounded-xl px-3 text-xs font-medium"
+            className="glass-input h-9 w-full rounded-lg px-3 text-xs font-medium"
           >
             {durationOptions.map((o) => (
               <option key={o.value} value={o.value}>
@@ -193,9 +194,9 @@ export function FilterPanel({
         <div>
           <label
             htmlFor="filter-trip-type"
-            className="mb-1 block text-[11px] font-semibold text-ink-muted"
+            className="mb-1 block text-xs text-ink-muted"
           >
-            Trip Type
+            Trip type
           </label>
           <select
             id="filter-trip-type"
@@ -206,7 +207,7 @@ export function FilterPanel({
                 tripType: e.target.value as ExploreFilters["tripType"],
               })
             }
-            className="glass-input h-10 w-full rounded-xl px-3 text-xs font-medium"
+            className="glass-input h-9 w-full rounded-lg px-3 text-xs font-medium"
           >
             {tripTypeOptions.map((o) => (
               <option key={o.value} value={o.value}>

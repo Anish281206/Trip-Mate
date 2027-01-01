@@ -390,7 +390,7 @@ export function LoginForm({
       <div
         role="tablist"
         aria-label="Login method"
-        className="glass-surface-subtle grid grid-cols-3 gap-1 rounded-2xl p-1"
+        className="glass-surface-subtle grid grid-cols-3 gap-1 rounded-xl p-1"
       >
         {(
           [
@@ -408,13 +408,13 @@ export function LoginForm({
               aria-selected={active}
               onClick={() => handleMethodChange(id)}
               className={cn(
-                "flex h-9 cursor-pointer items-center justify-center gap-1 rounded-xl px-1.5 text-[11px] font-semibold transition-all sm:gap-1.5 sm:px-2 sm:text-xs",
+                "flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 text-xs font-medium transition-colors duration-150",
                 active
-                  ? "bg-[#007BA7] text-white shadow-sm"
+                  ? "bg-[#007BA7] text-white"
                   : "text-ink-secondary hover:text-ink-primary"
               )}
             >
-              <Icon className="hidden h-3.5 w-3.5 shrink-0 sm:inline" aria-hidden="true" />
+              <Icon className="hidden h-3.5 w-3.5 shrink-0 sm:inline" strokeWidth={1.5} aria-hidden="true" />
               <span className="truncate">{label}</span>
             </button>
           );
@@ -440,34 +440,42 @@ export function LoginForm({
             error={fieldErrors.email}
           />
 
-          <div className="relative">
-            <GlassInput
-              label="Password"
-              type={showPassword ? "text" : "password"}
-              autoComplete="current-password"
-              placeholder="Enter your password"
-              value={password}
-              onChange={(e) => {
-                setPassword(e.target.value);
-                if (fieldErrors.password) {
-                  setFieldErrors((p) => ({ ...p, password: "" }));
-                }
-              }}
-              error={fieldErrors.password}
-              className="pr-11"
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword((prev) => !prev)}
-              aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute right-3 top-[33px] flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ink-muted hover:text-ink-primary"
+          <div className="space-y-1.5">
+            <label
+              htmlFor="login-password"
+              className="block text-sm font-medium text-ink-primary"
             >
-              {showPassword ? (
-                <EyeOff className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Eye className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
+              Password
+            </label>
+            <div className="relative">
+              <GlassInput
+                id="login-password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  if (fieldErrors.password) {
+                    setFieldErrors((p) => ({ ...p, password: "" }));
+                  }
+                }}
+                error={fieldErrors.password}
+                className="pr-10"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute right-2 top-1 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-ink-muted hover:text-ink-primary"
+              >
+                {showPassword ? (
+                  <EyeOff className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                ) : (
+                  <Eye className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                )}
+              </button>
+            </div>
           </div>
 
           <GlassButton

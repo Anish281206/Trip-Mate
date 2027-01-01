@@ -19,7 +19,7 @@ interface AuthCardProps {
 
 const slideVariants = {
   enter: (direction: number) => ({
-    x: direction > 0 ? 56 : -56,
+    x: direction > 0 ? 48 : -48,
     opacity: 0,
   }),
   center: {
@@ -27,7 +27,7 @@ const slideVariants = {
     opacity: 1,
   },
   exit: (direction: number) => ({
-    x: direction > 0 ? -56 : 56,
+    x: direction > 0 ? -48 : 48,
     opacity: 0,
   }),
 };
@@ -36,7 +36,6 @@ export function AuthCard({ initialMode, nextPath, initialError }: AuthCardProps)
   const router = useRouter();
   const prefersReducedMotion = useReducedMotion();
   const [mode, setMode] = useState<AuthMode>(initialMode);
-  // direction: 1 = sliding forward (login -> signup), -1 = sliding back (signup -> login)
   const [direction, setDirection] = useState(initialMode === "signup" ? 1 : -1);
 
   useEffect(() => {
@@ -59,7 +58,6 @@ export function AuthCard({ initialMode, nextPath, initialError }: AuthCardProps)
     setDirection(next === "signup" ? 1 : -1);
     setMode(next);
 
-    // Keep URL shareable without reloading the page
     const url = new URL(window.location.href);
     url.searchParams.set("mode", next);
     url.searchParams.delete("error");
@@ -68,22 +66,22 @@ export function AuthCard({ initialMode, nextPath, initialError }: AuthCardProps)
 
   return (
     <GlassCard variant="strong" className="mx-auto w-full max-w-md overflow-hidden p-6 sm:p-8">
-      <div className="mb-6 space-y-2 text-center">
-        <h1 className="text-2xl font-extrabold tracking-tight text-ink-primary">
-          {mode === "login" ? "Welcome back" : "Create your account"}
+      <div className="mb-6 space-y-1.5">
+        <h1 className="text-2xl font-medium text-ink-primary">
+          {mode === "login" ? "Log in to Tripmate" : "Create an account"}
         </h1>
         <p className="text-sm text-ink-secondary">
           {mode === "login"
-            ? "Sign in to access your saved itineraries and AI planner chats."
-            : "Join Tripmate to save itineraries, compare live deals, and plan with AI."}
+            ? "Access your saved itineraries and trip conversations."
+            : "Save itineraries, compare live fares, and export trip PDFs."}
         </p>
       </div>
 
-      {/* Animated Login / Sign up segmented toggle */}
+      {/* Login / Sign up segmented toggle */}
       <div
         role="tablist"
         aria-label="Authentication mode"
-        className="glass-surface-subtle relative mb-6 grid grid-cols-2 rounded-full p-1"
+        className="glass-surface-subtle relative mb-6 grid grid-cols-2 rounded-xl p-1"
       >
         {(["login", "signup"] as const).map((tab) => {
           const active = mode === tab;
@@ -95,7 +93,7 @@ export function AuthCard({ initialMode, nextPath, initialError }: AuthCardProps)
               aria-selected={active}
               onClick={() => switchMode(tab)}
               className={cn(
-                "relative isolate z-10 h-10 cursor-pointer rounded-full text-sm font-semibold transition-colors",
+                "relative isolate z-10 h-9 cursor-pointer rounded-lg text-sm font-medium transition-colors duration-150",
                 active
                   ? "text-white"
                   : "text-ink-secondary hover:text-ink-primary"
@@ -104,12 +102,11 @@ export function AuthCard({ initialMode, nextPath, initialError }: AuthCardProps)
               {active ? (
                 <motion.span
                   layoutId="auth-mode-pill"
-                  transition={
-                    prefersReducedMotion
-                      ? { duration: 0 }
-                      : { type: "spring", stiffness: 420, damping: 32 }
-                  }
-                  className="absolute inset-0 z-0 rounded-full bg-[#007BA7] shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_6px_16px_-6px_rgba(0,123,167,0.68)]"
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.22,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="absolute inset-0 z-0 rounded-lg bg-[#007BA7] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
                   aria-hidden="true"
                 />
               ) : null}
@@ -132,7 +129,7 @@ export function AuthCard({ initialMode, nextPath, initialError }: AuthCardProps)
             animate={prefersReducedMotion ? { opacity: 1 } : "center"}
             exit={prefersReducedMotion ? { opacity: 0 } : "exit"}
             transition={{
-              duration: prefersReducedMotion ? 0 : 0.28,
+              duration: prefersReducedMotion ? 0 : 0.24,
               ease: [0.22, 1, 0.36, 1],
             }}
           >

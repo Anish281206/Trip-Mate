@@ -56,17 +56,15 @@ export function MessageAttachments({ metadata }: { metadata: AssistantMetadata }
 
   return (
     <div className="space-y-4">
-      {/* Live tool progress while running; quiet single disclosure line once done */}
+      {/* Live tool progress while running; quiet expandable line once finished */}
       {hasTools ? (
         isRunning ? (
           <div
-            className="inline-flex items-center gap-2 rounded-full bg-[#007BA7]/10 px-3 py-1 text-xs font-medium text-brand-accent dark:bg-white/8"
+            className="inline-flex items-center gap-2 rounded-lg bg-black/5 px-3 py-1.5 text-xs font-medium text-ink-secondary dark:bg-white/8"
             aria-live="polite"
           >
-            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-            <span>
-              {runningTools.map((t) => t.label).join(" · ")}...
-            </span>
+            <Loader2 className="h-3.5 w-3.5 animate-spin text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
+            <span>{runningTools.map((t) => t.label).join(" · ")}</span>
           </div>
         ) : (
           <div className="space-y-2">
@@ -74,12 +72,9 @@ export function MessageAttachments({ metadata }: { metadata: AssistantMetadata }
               type="button"
               onClick={() => setToolsExpanded((p) => !p)}
               aria-expanded={toolsExpanded}
-              className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-ink-primary"
+              className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-ink-muted transition-colors duration-150 hover:text-ink-primary"
             >
-              <CheckCircle2
-                className="h-3.5 w-3.5 text-brand-accent"
-                aria-hidden="true"
-              />
+              <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
               <span>
                 Checked {tools!.length} live travel{" "}
                 {tools!.length === 1 ? "source" : "sources"}
@@ -88,27 +83,22 @@ export function MessageAttachments({ metadata }: { metadata: AssistantMetadata }
                 className={`h-3.5 w-3.5 transition-transform duration-150 ${
                   toolsExpanded ? "rotate-180" : ""
                 }`}
+                strokeWidth={1.5}
                 aria-hidden="true"
               />
             </button>
 
             {toolsExpanded ? (
-              <div className="flex flex-wrap gap-1.5 pt-0.5">
+              <div className="flex flex-wrap gap-1.5 pt-1">
                 {tools!.map((t) => (
                   <span
                     key={t.id}
-                    className="glass-surface-subtle inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] text-ink-secondary"
+                    className="glass-surface-subtle inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-mono text-[11px] text-ink-secondary"
                   >
                     {t.status === "done" ? (
-                      <CheckCircle2
-                        className="h-3 w-3 text-emerald-600 dark:text-emerald-400"
-                        aria-hidden="true"
-                      />
+                      <CheckCircle2 className="h-3 w-3 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
                     ) : (
-                      <AlertCircle
-                        className="h-3 w-3 text-amber-600 dark:text-amber-400"
-                        aria-hidden="true"
-                      />
+                      <AlertCircle className="h-3 w-3 text-amber-600 dark:text-amber-400" strokeWidth={1.5} aria-hidden="true" />
                     )}
                     <span>{t.summary ? `${t.label}: ${t.summary}` : t.label}</span>
                   </span>
@@ -131,20 +121,20 @@ export function MessageAttachments({ metadata }: { metadata: AssistantMetadata }
 
       {/* Destination Photos */}
       {hasImages ? (
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {images!.slice(0, 6).map((img) => (
             <figure
               key={img.imageUrl}
-              className="group relative overflow-hidden rounded-2xl border border-[#007BA7]/10 dark:border-white/10"
+              className="relative overflow-hidden rounded-lg border border-black/8 dark:border-white/8"
             >
               <SafeImage
                 src={img.thumbnailUrl ?? img.imageUrl}
                 alt={img.title}
                 fallbackLabel={img.title}
-                className="h-32 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] sm:h-36"
+                className="h-32 w-full object-cover sm:h-36"
               />
               {img.sourceName ? (
-                <figcaption className="truncate bg-black/55 px-2.5 py-1 text-[10px] text-white/90 backdrop-blur-xs">
+                <figcaption className="truncate bg-black/55 px-2 py-1 text-[10px] text-white/90">
                   {img.sourceName}
                 </figcaption>
               ) : null}
@@ -161,39 +151,36 @@ export function MessageAttachments({ metadata }: { metadata: AssistantMetadata }
       {/* Live Flight Offers */}
       {hasFlights ? (
         <div className="space-y-2">
-          <p className="text-[11px] font-bold tracking-wider text-ink-muted uppercase">
-            Verified Flights
-          </p>
-          <div className="grid gap-2.5 sm:grid-cols-2">
+          <p className="text-xs font-medium text-ink-muted">Verified flights</p>
+          <div className="grid gap-2 sm:grid-cols-2">
             {flights!.slice(0, 4).map((f) => (
               <div
                 key={f.id}
-                className="glass-surface-subtle flex flex-col justify-between gap-2 rounded-2xl p-3.5"
+                className="glass-surface-subtle flex flex-col justify-between gap-2 rounded-xl p-3"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <p className="text-sm font-bold text-ink-primary">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium text-ink-primary">
                       {f.airline}
                       {f.flightNumber ? (
-                        <span className="ml-1.5 text-xs font-normal text-ink-muted">
+                        <span className="ml-1.5 font-mono text-xs text-ink-muted">
                           {f.flightNumber}
                         </span>
                       ) : null}
                     </p>
-                    <p className="text-xs text-ink-secondary">
+                    <p className="font-mono text-xs text-ink-secondary">
                       {f.origin} → {f.destination} ·{" "}
                       {f.stops === 0
                         ? "Non-stop"
-                        : `${f.stops} stop${f.stops > 1 ? "s" : ""}`}{" "}
-                      · {f.tripType === "round_trip" ? "Round trip" : "One-way"}
+                        : `${f.stops} stop${f.stops > 1 ? "s" : ""}`}
                     </p>
                   </div>
-                  <span className="text-base font-bold text-ink-primary tabular-nums">
+                  <span className="shrink-0 font-mono text-sm font-medium text-ink-primary tabular-nums">
                     {formatCurrency(f.price, f.currency)}
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 border-t border-[#007BA7]/10 pt-2 text-[11px] text-ink-muted tabular-nums dark:border-white/8">
+                <div className="flex items-center justify-between gap-2 border-t border-black/8 pt-2 font-mono text-[11px] text-ink-muted tabular-nums dark:border-white/8">
                   <span className="truncate">
                     {f.bookingSource} · {formatCheckedAt(f.priceCheckedAt)}
                   </span>
@@ -201,10 +188,10 @@ export function MessageAttachments({ metadata }: { metadata: AssistantMetadata }
                     href={f.bookingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-0.5 font-semibold text-brand-accent hover:underline"
+                    className="inline-flex shrink-0 items-center gap-0.5 font-sans font-medium text-brand-accent hover:underline"
                   >
                     Book
-                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -216,25 +203,24 @@ export function MessageAttachments({ metadata }: { metadata: AssistantMetadata }
       {/* Live Hotel Offers */}
       {hasHotels ? (
         <div className="space-y-2">
-          <p className="text-[11px] font-bold tracking-wider text-ink-muted uppercase">
-            Verified Stays
-          </p>
-          <div className="grid gap-2.5 sm:grid-cols-2">
+          <p className="text-xs font-medium text-ink-muted">Verified stays</p>
+          <div className="grid gap-2 sm:grid-cols-2">
             {hotels!.slice(0, 4).map((h) => (
               <div
                 key={h.id}
-                className="glass-surface-subtle flex flex-col justify-between gap-2 rounded-2xl p-3.5"
+                className="glass-surface-subtle flex flex-col justify-between gap-2 rounded-xl p-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-ink-primary">
+                    <p className="truncate text-sm font-medium text-ink-primary">
                       {h.name}
                     </p>
                     <p className="flex flex-wrap items-center gap-1.5 text-xs text-ink-secondary tabular-nums">
                       {typeof h.rating === "number" ? (
-                        <span className="inline-flex items-center gap-0.5 font-semibold text-ink-primary">
+                        <span className="inline-flex items-center gap-0.5 font-mono text-ink-primary">
                           <Star
-                            className="h-3 w-3 fill-amber-400 text-amber-400"
+                            className="h-3 w-3 fill-current text-ink-secondary"
+                            strokeWidth={1.5}
                             aria-hidden="true"
                           />
                           {h.rating.toFixed(1)}
@@ -244,19 +230,19 @@ export function MessageAttachments({ metadata }: { metadata: AssistantMetadata }
                     </p>
                   </div>
                   <div className="shrink-0 text-right tabular-nums">
-                    <p className="text-base font-bold text-ink-primary">
+                    <p className="font-mono text-sm font-medium text-ink-primary">
                       {formatCurrency(
                         h.pricePerNight ?? h.totalPrice ?? 0,
                         h.currency
                       )}
                     </p>
-                    <p className="text-[10px] text-ink-muted">
+                    <p className="text-[11px] text-ink-muted">
                       {h.pricePerNight ? "/ night" : "total"}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 border-t border-[#007BA7]/10 pt-2 text-[11px] text-ink-muted tabular-nums dark:border-white/8">
+                <div className="flex items-center justify-between gap-2 border-t border-black/8 pt-2 font-mono text-[11px] text-ink-muted tabular-nums dark:border-white/8">
                   <span className="truncate">
                     {h.bookingSource} · {formatCheckedAt(h.priceCheckedAt)}
                   </span>
@@ -264,10 +250,10 @@ export function MessageAttachments({ metadata }: { metadata: AssistantMetadata }
                     href={h.bookingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-0.5 font-semibold text-brand-accent hover:underline"
+                    className="inline-flex shrink-0 items-center gap-0.5 font-sans font-medium text-brand-accent hover:underline"
                   >
                     Book
-                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -278,18 +264,18 @@ export function MessageAttachments({ metadata }: { metadata: AssistantMetadata }
 
       {/* Destination Ideas */}
       {hasDestinations ? (
-        <div className="grid gap-2.5 sm:grid-cols-2">
+        <div className="grid gap-2 sm:grid-cols-2">
           {destinations!.slice(0, 4).map((d) => (
             <div
               key={d.id}
-              className="glass-surface-subtle flex items-center justify-between gap-3 rounded-2xl p-3"
+              className="glass-surface-subtle flex items-center justify-between gap-3 rounded-xl p-3"
             >
               <div className="min-w-0">
-                <p className="truncate text-sm font-bold text-ink-primary">
+                <p className="truncate text-sm font-medium text-ink-primary">
                   {d.name}
                   {d.country ? `, ${d.country}` : ""}
                 </p>
-                <p className="text-[11px] text-ink-muted tabular-nums">
+                <p className="font-mono text-[11px] text-ink-muted tabular-nums">
                   {d.flightPrice
                     ? `From ${formatCurrency(d.flightPrice, d.currency)}`
                     : "Explore fares"}{" "}
@@ -300,10 +286,10 @@ export function MessageAttachments({ metadata }: { metadata: AssistantMetadata }
                 href={d.bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-0.5 text-xs font-semibold text-brand-accent hover:underline"
+                className="inline-flex shrink-0 items-center gap-0.5 text-xs font-medium text-brand-accent hover:underline"
               >
                 View
-                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
               </a>
             </div>
           ))}
@@ -312,10 +298,8 @@ export function MessageAttachments({ metadata }: { metadata: AssistantMetadata }
 
       {/* Cited Places / Restaurants */}
       {hasPlaces ? (
-        <div className="space-y-1.5">
-          <p className="text-[11px] font-bold tracking-wider text-ink-muted uppercase">
-            On Google Maps
-          </p>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-ink-muted">On Google Maps</p>
           <div className="flex flex-wrap gap-1.5">
             {places!.slice(0, 6).map((p) => (
               <a
@@ -323,16 +307,17 @@ export function MessageAttachments({ metadata }: { metadata: AssistantMetadata }
                 href={p.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass-surface-subtle glass-interactive inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-ink-primary tabular-nums"
+                className="glass-surface-subtle glass-interactive inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-ink-primary tabular-nums"
               >
                 <span>{p.name}</span>
                 {typeof p.rating === "number" ? (
-                  <span className="text-[11px] text-ink-muted">
+                  <span className="font-mono text-[11px] text-ink-muted">
                     {p.rating.toFixed(1)}
                   </span>
                 ) : null}
                 <ArrowUpRight
-                  className="h-3 w-3 text-ink-muted"
+                  className="h-3.5 w-3.5 text-ink-muted"
+                  strokeWidth={1.5}
                   aria-hidden="true"
                 />
               </a>

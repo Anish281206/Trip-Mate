@@ -282,13 +282,13 @@ export function ExploreClient({
   return (
     <div className={compareItems.length > 0 ? "space-y-6 pb-20" : "space-y-6"}>
       {/* Page header */}
-      <div className="space-y-1.5">
-        <h1 className="text-2xl font-extrabold tracking-tight text-ink-primary sm:text-3xl">
-          Explore &amp; Compare Live Travel Deals
+      <div className="space-y-1">
+        <h1 className="text-2xl font-medium text-ink-primary sm:text-3xl">
+          Explore live fares
         </h1>
         <p className="text-sm text-ink-secondary">
-          Search real-time destinations, hotels, flights, and estimated packages
-          in INR — then compare offers side-by-side across providers.
+          Search destinations, hotels, flights, and flight-plus-hotel estimates
+          in INR, then compare offers across providers.
         </p>
       </div>
 

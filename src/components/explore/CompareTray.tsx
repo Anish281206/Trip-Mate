@@ -55,20 +55,20 @@ export function CompareTray({ items, onRemove, onClear }: CompareTrayProps) {
   return (
     <>
       {/* Floating tray coordinated cleanly above the bottom navbar on all screen sizes */}
-      <div className="fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] z-30 flex justify-center px-3 pointer-events-none sm:px-4">
-        <div className="glass-surface-strong pointer-events-auto flex w-full max-w-xl items-center justify-between gap-2 rounded-full border-[#007BA7]/30 px-3 py-2 shadow-xl sm:gap-3 sm:px-4">
-          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#007BA7] text-white">
-              <Scale className="h-4 w-4" aria-hidden="true" />
+      <div className="fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] z-30 flex justify-center px-4 pointer-events-none">
+        <div className="glass-surface-strong pointer-events-auto flex w-full max-w-xl items-center justify-between gap-2 rounded-2xl px-3 py-2 sm:gap-3 sm:px-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#007BA7] text-white">
+              <Scale className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="truncate text-xs font-bold text-ink-primary sm:text-sm">
-                {items.length} selected
-                <span className="ml-1.5 hidden text-xs font-normal text-ink-muted sm:inline">
-                  (max 4)
+              <p className="truncate text-xs font-medium text-ink-primary sm:text-sm">
+                <span className="font-mono">{items.length}</span> selected
+                <span className="ml-1.5 hidden font-mono text-xs text-ink-muted sm:inline">
+                  / 4 max
                 </span>
               </p>
-              <p className="hidden truncate text-[11px] text-ink-secondary sm:block">
+              <p className="hidden truncate text-xs text-ink-secondary sm:block">
                 {items.map((i) => i.title).join(" · ")}
               </p>
             </div>
@@ -79,9 +79,9 @@ export function CompareTray({ items, onRemove, onClear }: CompareTrayProps) {
               type="button"
               onClick={onClear}
               aria-label="Clear comparison"
-              className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-full px-2.5 text-xs font-semibold text-ink-secondary hover:bg-rose-500/12 hover:text-rose-600 sm:px-3 dark:hover:text-rose-300"
+              className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-[10px] px-2.5 text-xs font-medium text-ink-secondary transition-colors duration-150 hover:bg-rose-500/10 hover:text-rose-600 sm:px-3 dark:hover:text-rose-300"
             >
-              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <Trash2 className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               <span className="hidden sm:inline">Clear</span>
             </button>
             <GlassButton size="sm" onClick={() => setModalOpen(true)}>
@@ -123,36 +123,36 @@ export function CompareTray({ items, onRemove, onClear }: CompareTrayProps) {
                   : { opacity: 0, y: 12, scale: 0.97 }
               }
               transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
-              className="glass-surface-strong relative z-10 flex max-h-[88dvh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl"
+              className="glass-surface-strong relative z-10 flex max-h-[88dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl"
             >
-              <div className="flex items-center justify-between gap-3 border-b border-[#007BA7]/15 px-5 py-4 dark:border-white/10">
+              <div className="flex items-center justify-between gap-3 border-b border-black/8 px-5 py-4 dark:border-white/8">
                 <div>
-                  <h2 className="text-lg font-extrabold text-ink-primary sm:text-xl">
-                    Side-by-Side Provider Comparison
+                  <h2 className="text-lg font-medium text-ink-primary sm:text-xl">
+                    Side-by-side provider comparison
                   </h2>
                   <p className="text-xs text-ink-secondary">
-                    Compare live prices, sources, check timestamps, and book
-                    directly on the provider&apos;s site.
+                    Compare live fares, sources, check times, and book directly
+                    on the provider&apos;s site.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
                   aria-label="Close comparison"
-                  className="glass-surface-subtle flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-ink-secondary hover:text-ink-primary"
+                  className="glass-surface-subtle flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-ink-secondary hover:text-ink-primary"
                 >
-                  <X className="h-4 w-4" aria-hidden="true" />
+                  <X className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="overflow-auto p-3 sm:p-6">
-                <p className="mb-2 text-[11px] font-medium text-ink-muted md:hidden">
-                  Swipe left or right to compare all providers →
+              <div className="overflow-auto p-4 sm:p-6">
+                <p className="mb-2 text-xs text-ink-muted md:hidden">
+                  Swipe left or right to compare all providers
                 </p>
-                <table className="w-full min-w-[580px] border-collapse text-left text-xs sm:text-sm">
+                <table className="w-full min-w-[580px] border-collapse text-left text-xs tabular-nums sm:text-sm">
                   <thead>
-                    <tr className="border-b border-[#007BA7]/15 dark:border-white/10">
-                      <th className="w-36 py-3 pr-3 text-xs font-bold tracking-wider text-ink-muted uppercase">
+                    <tr className="border-b border-black/8 dark:border-white/8">
+                      <th className="w-36 py-3 pr-3 text-xs font-medium text-ink-muted">
                         Feature
                       </th>
                       {items.map((item) => (

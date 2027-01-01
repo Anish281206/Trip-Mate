@@ -15,11 +15,11 @@ export function GlassCard({
   return (
     <div
       className={cn(
-        "rounded-3xl p-5 sm:p-6",
+        "rounded-2xl p-5",
         variant === "default" && "glass-surface",
         variant === "strong" && "glass-surface-strong",
         variant === "subtle" && "glass-surface-subtle",
-        interactive && "glass-interactive hover:-translate-y-0.5",
+        interactive && "glass-interactive",
         className
       )}
       {...props}
