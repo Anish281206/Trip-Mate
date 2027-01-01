@@ -62,16 +62,16 @@ export default function RootLayout({
         </a>
         <div className="tripmate-backdrop" aria-hidden="true" />
         <AppProviders>
-          <div className="relative flex min-h-dvh flex-col">
+          <div className="flex min-h-dvh flex-col">
             <Header />
             <main
               id="main-content"
-              className="pb-safe-nav mx-auto w-full max-w-6xl flex-1 px-3.5 pt-5 sm:px-6 sm:pt-9 2xl:max-w-7xl"
+              className="pb-safe-nav mx-auto w-full max-w-6xl flex-1 px-3.5 pt-4 sm:px-6 sm:pt-9 2xl:max-w-7xl"
             >
               {children}
             </main>
-            <BottomNav />
           </div>
+          <BottomNav />
         </AppProviders>
       </body>
     </html>

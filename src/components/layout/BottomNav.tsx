@@ -35,7 +35,8 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Primary navigation"
-      className="bottom-safe-nav fixed inset-x-0 z-40 flex justify-center px-3 pointer-events-none sm:px-4"
+      style={{ bottom: "calc(0.875rem + env(safe-area-inset-bottom, 0px))" }}
+      className="fixed inset-x-0 z-50 flex justify-center px-3 pointer-events-none will-change-transform sm:px-4"
     >
       <ul className="glass-surface-strong pointer-events-auto flex max-w-[calc(100vw-1.5rem)] items-center gap-0.5 rounded-full p-1.5 sm:gap-1.5">
         {NAV_ITEMS.map(({ href, label, icon: Icon, match }) => {

@@ -54,7 +54,10 @@ export function FeaturedSection({
   }
 
   const { data, meta } = result;
-  const [leadDestination, ...otherDestinations] = data.destinations;
+  // 1 lead (2-col) + 4 supporting cards = 6 grid slots, filling exact full rows
+  // on mobile (1-col), tablet (2-col), and desktop (3-col) with zero orphan gaps.
+  const visibleDestinations = data.destinations.slice(0, 5);
+  const [leadDestination, ...otherDestinations] = visibleDestinations;
 
   return (
     <div className="space-y-12 sm:space-y-14">
@@ -93,13 +96,13 @@ export function FeaturedSection({
             No destination results were returned in the last refresh.
           </StatusBanner>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {/* Lead 2-column editorial feature card */}
             <GlassCard
               interactive
-              className="group relative flex flex-col justify-between overflow-hidden p-0 sm:col-span-2 lg:row-span-1"
+              className="group relative flex min-w-0 flex-col justify-between overflow-hidden p-0 sm:col-span-2"
             >
-              <div className="relative h-64 w-full overflow-hidden sm:h-72">
+              <div className="relative h-52 w-full overflow-hidden sm:h-72">
                 <SafeImage
                   src={leadDestination.imageUrl}
                   alt={leadDestination.name}
@@ -108,18 +111,18 @@ export function FeaturedSection({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
 
-                <div className="absolute inset-x-5 bottom-4 flex flex-wrap items-end justify-between gap-4 text-white">
-                  <div>
+                <div className="absolute inset-x-4 bottom-3.5 flex flex-wrap items-end justify-between gap-3 text-white sm:inset-x-5 sm:bottom-4 sm:gap-4">
+                  <div className="min-w-0">
                     <p className="text-[11px] font-medium tracking-wide text-white/80 uppercase">
                       Featured route · {data.origin}
                       {leadDestination.airportCode
                         ? ` → ${leadDestination.airportCode}`
                         : ""}
                     </p>
-                    <h3 className="text-2xl font-extrabold tracking-[-0.02em]">
+                    <h3 className="text-xl font-extrabold tracking-[-0.02em] sm:text-2xl">
                       {leadDestination.name}
                       {leadDestination.country ? (
-                        <span className="ml-2 text-base font-normal text-white/80">
+                        <span className="ml-2 text-sm font-normal text-white/80 sm:text-base">
                           {leadDestination.country}
                         </span>
                       ) : null}
@@ -127,9 +130,9 @@ export function FeaturedSection({
                   </div>
 
                   {typeof leadDestination.flightPrice === "number" ? (
-                    <div className="text-right tabular-nums">
-                      <p className="text-xs text-white/75">Flights from</p>
-                      <p className="text-2xl font-extrabold">
+                    <div className="shrink-0 text-right tabular-nums">
+                      <p className="text-[11px] text-white/75 sm:text-xs">Flights from</p>
+                      <p className="text-xl font-extrabold sm:text-2xl">
                         {formatCurrency(
                           leadDestination.flightPrice,
                           leadDestination.currency
@@ -140,8 +143,8 @@ export function FeaturedSection({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 text-xs">
-                <span className="text-ink-muted tabular-nums">
+              <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs sm:px-5 sm:py-3.5">
+                <span className="min-w-0 truncate text-ink-muted tabular-nums">
                   {leadDestination.bookingSource} · Checked{" "}
                   {formatCheckedAt(leadDestination.priceCheckedAt)}
                   {leadDestination.startDate
@@ -153,7 +156,7 @@ export function FeaturedSection({
                     : ""}
                 </span>
 
-                <div className="flex items-center gap-3">
+                <div className="flex shrink-0 items-center gap-3">
                   <a
                     href={leadDestination.bookingUrl}
                     target="_blank"
@@ -184,7 +187,7 @@ export function FeaturedSection({
               <GlassCard
                 key={dest.id}
                 interactive
-                className="group flex flex-col gap-3.5 overflow-hidden p-3.5"
+                className="group flex min-w-0 flex-col gap-3.5 overflow-hidden p-3.5"
               >
                 <div className="relative h-44 overflow-hidden rounded-2xl">
                   <SafeImage
@@ -283,12 +286,12 @@ export function FeaturedSection({
             </Link>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
             {data.packages.map((pkg) => (
               <GlassCard
                 key={pkg.id}
                 interactive
-                className="group flex flex-col justify-between gap-4 p-4 sm:p-5"
+                className="group flex min-w-0 flex-col justify-between gap-4 p-4 sm:p-5"
               >
                 <div className="flex flex-col gap-4 sm:flex-row">
                   <div className="h-36 shrink-0 overflow-hidden rounded-2xl sm:h-auto sm:w-38">
@@ -403,12 +406,12 @@ export function FeaturedSection({
             </Link>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {data.hotels.map((hotel) => (
               <GlassCard
                 key={hotel.id}
                 interactive
-                className="group flex flex-col gap-3.5 overflow-hidden p-3.5"
+                className="group flex min-w-0 flex-col gap-3.5 overflow-hidden p-3.5"
               >
                 <div className="relative h-44 overflow-hidden rounded-2xl">
                   <SafeImage
